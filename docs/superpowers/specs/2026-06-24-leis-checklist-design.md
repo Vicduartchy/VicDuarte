@@ -1,7 +1,7 @@
 # Leis do Edital + Checklist Gamificado — Design Spec
 
 **Data:** 2026-06-24
-**Contexto:** Seção `vicduarte.site/concursos` — adicionar atalhos para as leis cobradas em cada concurso (ALECE, TJ-CE, SEFAZ-CE) com preview de artigos-chave, link externo para a lei completa e checklist de leitura gamificado.
+**Contexto:** Seção `vicduarte.com.br/concursos` — adicionar atalhos para as leis cobradas em cada concurso (ALECE, TJ-CE, SEFAZ-CE) com preview de artigos-chave, link externo para a lei completa e checklist de leitura gamificado.
 
 ---
 

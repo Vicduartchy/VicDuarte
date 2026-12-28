@@ -2,7 +2,7 @@
 
 **Data:** 2026-06-22  
 **Status:** Aprovado  
-**URL:** vicduarte.site/concursos
+**URL:** vicduarte.com.br/concursos
 
 ---
 
@@ -14,7 +14,7 @@ Victoria Duarte quer disponibilizar gratuitamente para o público geral uma plat
 
 ## Decisões de arquitetura
 
-- **Stack:** HTML + Bootstrap 5.3 + vanilla JS — mesmo do site existente (`vicduarte.site`)
+- **Stack:** HTML + Bootstrap 5.3 + vanilla JS — mesmo do site existente (`vicduarte.com.br`)
 - **Hospedagem:** Vercel, mesmo projeto, deploy automático via push na `main`
 - **Armazenamento:** `localStorage` no navegador (sem backend, sem banco de dados)
 - **Conteúdo:** Arquivos JSON dentro do projeto, gerados com base nos editais típicos de ALECE, TJ-CE e SEFAZ-CE
@@ -188,7 +188,7 @@ Badges aparecem com animação CSS ao serem desbloqueados (sem bibliotecas exter
 ## Verificação (como testar)
 
 1. `git push origin main` → Vercel detecta e faz deploy automático em ~30s
-2. Acessar `vicduarte.site/concursos` e verificar hub com os três concursos (ALECE, TJ-CE, SEFAZ-CE)
+2. Acessar `vicduarte.com.br/concursos` e verificar hub com os três concursos (ALECE, TJ-CE, SEFAZ-CE)
 3. Entrar em ALECE → Praticar Questões → responder sequência de 3+ acertos e confirmar bônus de streak
 4. Responder questão errada → confirmar explicação e destaque da alternativa correta
 5. Inspecionar `localStorage` no DevTools → chave `alece_seen_ids` deve acumular IDs respondidos
