@@ -465,4 +465,20 @@ test.describe('Painel administrativo na mesma página', () => {
     await expect(page.locator('#enade-admin-panel')).toBeHidden();
     await expect(toggle).toHaveText('Painel administrativo');
   });
+
+  test('painel admin mostra nomes vindos do banco como texto, nunca como código', async ({ page }) => {
+    const malicioso = '<img src=x onerror="window.__xss=1">prof@unichristus.edu.br';
+    await page.route('**/api/admin-metrics', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ total: 1, porProfessor: { [malicioso]: 1 }, porCurso: { 'engenharia-civil': 1 }, ultimos7Dias: 1, ultimos30Dias: 1 }),
+    }));
+    await page.goto('/professor-enade.html');
+    await loginAsVerifiedProfessor(page, 'admin@unichristus.edu.br');
+    await page.locator('#enade-admin-toggle').click();
+    await expect(page.locator('#admin-por-professor li')).toHaveCount(1);
+    await expect(page.locator('#admin-por-professor img')).toHaveCount(0);
+    await expect(page.locator('#admin-por-professor li span').first()).toHaveText(malicioso);
+    expect(await page.evaluate(() => window.__xss)).toBeUndefined();
+  });
 });

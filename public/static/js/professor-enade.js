@@ -628,19 +628,26 @@
     let hasCheckedAdmin = false;
 
     function renderList(el, counts) {
-        el.innerHTML = '';
+        // textContent (e não innerHTML): o rótulo vem do banco e nunca pode virar código na página.
+        el.replaceChildren();
+        const linha = (texto, numero) => {
+            const li = document.createElement('li');
+            const a = document.createElement('span');
+            a.textContent = texto;
+            li.append(a);
+            if (numero !== undefined) {
+                const b = document.createElement('span');
+                b.textContent = String(numero);
+                li.append(b);
+            }
+            return li;
+        };
         const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         if (entries.length === 0) {
-            const li = document.createElement('li');
-            li.innerHTML = '<span>Nenhum registro ainda</span>';
-            el.appendChild(li);
+            el.append(linha('Nenhum registro ainda'));
             return;
         }
-        for (const [label, count] of entries) {
-            const li = document.createElement('li');
-            li.innerHTML = `<span>${label}</span><span>${count}</span>`;
-            el.appendChild(li);
-        }
+        for (const [label, count] of entries) el.append(linha(label, count));
     }
 
     async function checkAdminAndPrepare() {
