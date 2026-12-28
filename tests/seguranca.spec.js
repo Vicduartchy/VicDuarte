@@ -75,3 +75,13 @@ test('vercel.json: cabeçalhos de segurança presentes e redirecionamentos das p
     expect(origens).toContain(o);
   }
 });
+
+test('medição de visitas usa só o script do próprio site (Vercel Web Analytics)', async ({ page }) => {
+  for (const url of PAGINAS_NOVAS) {
+    await page.goto(url);
+    const srcs = await page.evaluate(() => [...document.scripts].filter((s) => s.src).map((s) => new URL(s.src).origin + new URL(s.src).pathname));
+    expect(srcs.some((u) => u.endsWith('/_vercel/insights/script.js')), `${url} deve carregar o Web Analytics`).toBe(true);
+    const externos = await page.evaluate(() => [...document.scripts].filter((s) => s.src && new URL(s.src).origin !== location.origin).map((s) => s.src));
+    expect(externos, `${url} não pode ter script de terceiros`).toEqual([]);
+  }
+});
