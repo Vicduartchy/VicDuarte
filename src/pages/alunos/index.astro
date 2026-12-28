@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base titulo="Alunos · Vic Duarte" active="al">
+<main id="conteudo">
+<nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / Alunos</nav>
+<div class="mono" style="color:var(--coral)">Alunos</div><h1>Materiais para as aulas</h1>
+<p class="lead">Os materiais das disciplinas ficam reunidos em um caderno de estudos no NotebookLM. Esta página leva você até ele.</p>
+<div class="cx2"><div class="cart" data-r><span class="est">Em breve</span><div><div class="mono">Caderno de estudos</div><h2>NotebookLM das disciplinas</h2></div><p>O link aparece aqui assim que o caderno for atualizado. Volte em breve.</p><div><a class="btn" aria-disabled="true" role="link" tabindex="-1">Abrir o caderno no NotebookLM</a></div></div>
+<div class="foto" data-r><img src="/assets/fotos/vic-moment-2.webp" alt="Turma ao fim de uma aula" loading="lazy"></div></div>
+<section class="sec2"><div class="mono" style="color:var(--coral)" data-r>Disciplinas</div><h2 data-r>O que vai entrar no caderno</h2>
+<div class="kb"><div class="c" data-r><h3>A publicar</h3><div class="pi"><h3>Gestão de Projetos</h3></div><div class="pi"><h3>Gestão Lean na Construção Civil</h3></div><div class="pi"><h3>Modelagem de Processos</h3></div></div>
+<div class="c" data-r><h3>Publicado</h3><p style="opacity:.6;font-size:15px">Nada por aqui ainda.</p></div></div></section>
+</main>
+
+</Base>
+<style is:global>
+main{max-width:1100px;margin:0 auto;padding:128px 48px 90px}
+.crumb{font-size:14px;margin-bottom:26px}.crumb a{text-decoration:underline;text-underline-offset:3px}
+h1{font-size:clamp(46px,6vw,92px);margin:12px 0 18px}
+.lead{font-size:21px;max-width:660px;opacity:.9;margin-bottom:44px}
+.cx2{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch;margin-bottom:70px}
+.cart{background:var(--navy);color:var(--fundo);padding:40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.cart::before{content:"";position:absolute;right:-20%;top:-40%;width:80%;aspect-ratio:1;background:radial-gradient(circle,rgba(191,69,42,.55),transparent 65%)}
+.cart>*{position:relative}.cart .mono{color:var(--rc)}.cart h2{font-size:clamp(34px,3.8vw,52px)}.cart p{font-size:18px;opacity:.92;max-width:460px}
+.est{display:inline-block;align-self:flex-start;background:var(--rc);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
+.btn[aria-disabled=true]{background:transparent;color:var(--rc);border:2px dashed var(--rc);cursor:not-allowed;pointer-events:none}
+.foto{overflow:hidden;min-height:300px}.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.foto:hover img{transform:scale(1.04)}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.kb .c{background:#fff;border-top:4px solid var(--navy);padding:16px}.kb .c h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.kb .pi{margin-bottom:12px}.kb .pi h3{font-size:20px;text-transform:none;letter-spacing:0;margin:0 0 4px}
+.sec2 h2{font-size:clamp(30px,3.4vw,46px);margin:8px 0 22px}
+@media(max-width:900px){main{padding:104px 22px 60px}.cx2,.kb{grid-template-columns:1fr}.cart{padding:28px}}
+</style>

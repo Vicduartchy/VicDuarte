@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import ferramentas from "../../data/ferramentas.json";
+import "../../styles/ferramenta.css";
+
+export function getStaticPaths() {
+  const n = ferramentas.length;
+  return ferramentas.map((t, i) => ({
+    params: { slug: t.slug },
+    props: { t, anterior: ferramentas[(i - 1 + n) % n], proxima: ferramentas[(i + 1) % n] },
+  }));
+}
+const { t, anterior, proxima } = Astro.props;
+const imagem = (p) => `/assets/ferramentas/${p}.webp`;
+const capa = t.shots[0];
+// Dados das imagens para a janela de ampliação (JSON seguro, sem script executável).
+const shots = JSON.stringify(t.shots.map((s) => ({ s: imagem(s.p), c: s.c }))).replace(/</g, "\\u003c");
+---
+<Base titulo={`${t.nome} · Experimentações com IA · Vic Duarte`} active="exp" descricao={t.curto}>
+<main id="conteudo">
+<nav class="crumb" aria-label="Você está em"><a href="/experimentacoes/">Experimentações com IA</a> / {t.nome}</nav>
+<section class="th"><div><span class={"sel" + (t.tipo === "desc" ? " d" : "")}>{t.sel}</span><h1>{t.nome}</h1><p class="lead">{t.lead}</p>
+<div class="fatos">{t.fatos.map((f) => <div><small>{f.k}</small><span>{f.v}</span></div>)}</div>
+<div class="btns">{t.url && <a class="btn" href={t.url} target="_blank" rel="noopener noreferrer">{t.cta} <span>↗</span></a>}<a class="btn nv" href="/experimentacoes/">Ver todas as experimentações</a></div></div>
+<button class="zoom" data-i="0" aria-label={`Ampliar: ${capa.c}`}><div class="frame"><i></i><i></i><i></i><img src={imagem(capa.p)} alt={capa.c}></div><span class="lupa">Ampliar</span></button></section>
+<section class="sec"><div class="mono" style="color:var(--coral)" data-r>O que faz</div><h2 data-r>Em poucas palavras</h2><div class="pts">{t.pontos.map((p, k) => <div class="pi" data-r style={`--d:${k * 0.08}s`}><b>{`0${k + 1}`}</b><h3>{p.t}</h3><p>{p.d}</p></div>)}</div></section>
+<section class="sec"><div class="mono" style="color:var(--coral)" data-r>Por dentro</div><h2 data-r>Veja como é</h2>
+<div class="gal">{t.shots.map((s, k) => <figure data-r style={`--d:${(k % 3) * 0.08}s`}><button class="zoom" data-i={k} aria-label={`Ampliar: ${s.c}`}><div class="frame"><i></i><i></i><i></i><img src={imagem(s.p)} alt={s.c} loading="lazy" decoding="async"></div><span class="lupa">Ampliar</span></button><figcaption><b>{String(k + 1).padStart(2, "0")}</b>{s.c}</figcaption></figure>)}</div>
+{t.nota && <div class="nota">{t.nota}</div>}
+{t.ilus && <div class="nota">As imagens desta ferramenta são ilustrações com dados fictícios. A ferramenta real não é pública.</div>}</section>
+<div class="nav2"><a href={`/experimentacoes/${anterior.slug}/`}><small>← Anterior</small><b>{anterior.nome}</b></a><a href={`/experimentacoes/${proxima.slug}/`}><small>Próxima →</small><b>{proxima.nome}</b></a></div>
+</main>
+<Fragment slot="depois">
+<dialog class="lb" id="lb" aria-label="Imagem ampliada"><div class="in"><img id="lbi" alt=""><div class="cap" id="lbc"></div></div><button class="x" aria-label="Fechar">Fechar ✕</button><button class="pv" aria-label="Imagem anterior">←</button><button class="nx" aria-label="Próxima imagem">→</button></dialog>
+<script type="application/json" id="shots" set:html={shots} is:inline></script>
+</Fragment>
+</Base>
+<script>import "../../scripts/tools.js";</script>

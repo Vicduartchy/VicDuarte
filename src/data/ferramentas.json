@@ -1,0 +1,450 @@
+[
+ {
+  "slug": "quickflow",
+  "nome": "QuickFlow",
+  "tipo": "open",
+  "sel": "Aberta · gratuita",
+  "url": "https://vicduartchy.github.io/quickflow/",
+  "cta": "Abrir o QuickFlow",
+  "lead": "Suba a planilha do Azure DevOps, Jira ou Trello e veja o fluxo do seu time em um painel, com leitura automática do que fazer. Tudo roda no navegador.",
+  "curto": "Painel de métricas de fluxo a partir de uma planilha. Os dados não saem do seu navegador.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Aberto, sem cadastro"
+   },
+   {
+    "k": "Dados",
+    "v": "Ficam no seu navegador"
+   },
+   {
+    "k": "Idiomas",
+    "v": "Português e inglês"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Cycle Time e Throughput",
+    "d": "Percentis P50, P85 e P95 do tempo de entrega e a vazão por período."
+   },
+   {
+    "t": "Aging WIP",
+    "d": "Mostra quais itens estão envelhecendo além do limite saudável."
+   },
+   {
+    "t": "Insights de gestão de fluxo",
+    "d": "Textos prontos que apontam gargalo, entrega em lote e itens críticos."
+   },
+   {
+    "t": "100% privado",
+    "d": "Sem servidor, sem cadastro e sem custo. Dá para exportar o painel como imagem."
+   }
+  ],
+  "shots": [
+   {
+    "p": "quickflow/04-painel",
+    "c": "O painel completo, com os indicadores e os insights."
+   },
+   {
+    "p": "quickflow/05-graficos-1",
+    "c": "Dispersão de Cycle Time, vazão semanal, Aging e histograma."
+   },
+   {
+    "p": "quickflow/06-graficos-2",
+    "c": "Aging dos itens abertos e a lista dos mais antigos."
+   },
+   {
+    "p": "quickflow/07-graficos-3",
+    "c": "Diagrama de fluxo acumulado e itens por etapa."
+   },
+   {
+    "p": "quickflow/01-envio",
+    "c": "Para começar (1 de 3): enviar a planilha em CSV ou XLSX."
+   },
+   {
+    "p": "quickflow/02-mapeamento",
+    "c": "Para começar (2 de 3): o QuickFlow reconhece as colunas sozinho. Você só confirma."
+   },
+   {
+    "p": "quickflow/03-politica",
+    "c": "Para começar (3 de 3): definir o que é backlog, em andamento e concluído."
+   }
+  ],
+  "nota": "As capturas usam uma planilha de exemplo com dados inventados.",
+  "capa": "quickflow/04-painel",
+  "ilus": false
+ },
+ {
+  "slug": "simulador-sprint",
+  "nome": "Simulador de Sprint",
+  "tipo": "open",
+  "sel": "Aberta · gratuita",
+  "url": "https://vic-duarte-site.vercel.app/simulador-sprint.html",
+  "cta": "Abrir o simulador",
+  "lead": "Percorra um ciclo completo de sprint, do product backlog à retrospectiva, e veja onde entram o Product Owner, o Agile Master e o time de desenvolvimento.",
+  "curto": "Um ciclo de sprint interativo, etapa por etapa, com os papéis de cada pessoa.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Aberto, sem cadastro"
+   },
+   {
+    "k": "Uso",
+    "v": "Aula, treino e autoestudo"
+   },
+   {
+    "k": "Foco",
+    "v": "Scrum e papéis"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Anel interativo",
+    "d": "Clique em cada ícone ao redor do círculo para avançar pelas etapas do ciclo."
+   },
+   {
+    "t": "Filtro por papel",
+    "d": "Veja o que cabe ao Product Owner, ao Agile Master e ao time."
+   },
+   {
+    "t": "Artefatos e eventos",
+    "d": "Cada etapa traz o artefato, o exemplo e o que fazer a seguir."
+   }
+  ],
+  "shots": [
+   {
+    "p": "simulador/01-abertura",
+    "c": "A abertura do simulador."
+   },
+   {
+    "p": "simulador/02-ciclo",
+    "c": "O ciclo de sprint em anel, com o detalhe da etapa ao lado."
+   },
+   {
+    "p": "simulador/05-detalhe",
+    "c": "Etapa em detalhe, com exemplos e a próxima ação."
+   }
+  ],
+  "nota": "",
+  "capa": "simulador/01-abertura",
+  "ilus": false
+ },
+ {
+  "slug": "concursos-ce-2026",
+  "nome": "Concursos CE 2026",
+  "tipo": "open",
+  "sel": "Aberta · gratuita",
+  "url": "https://vic-duarte-site.vercel.app/concursos/",
+  "cta": "Abrir os simulados",
+  "lead": "Banco de questões interativo com gamificação para quem estuda para concursos no Ceará. O sistema nunca repete uma questão que você já respondeu.",
+  "curto": "220 questões comentadas para ALECE, TJ-CE e SEFAZ-CE, com pontos, nível e progresso.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Aberto, sem cadastro"
+   },
+   {
+    "k": "Conteúdo",
+    "v": "ALECE, TJ-CE e SEFAZ-CE"
+   },
+   {
+    "k": "Questões",
+    "v": "220, todas comentadas"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Praticar questões",
+    "d": "Filtro por matéria, comentário depois de cada resposta."
+   },
+   {
+    "t": "Resumos e leis do edital",
+    "d": "Material de apoio na mesma tela, por matéria."
+   },
+   {
+    "t": "Gamificação",
+    "d": "Pontos, nível, sequência de acertos e progresso por matéria."
+   }
+  ],
+  "shots": [
+   {
+    "p": "concursos/01-escolha",
+    "c": "Escolha do concurso."
+   },
+   {
+    "p": "concursos/02-questao",
+    "c": "Uma questão, com o placar da sessão ao lado."
+   },
+   {
+    "p": "concursos/03-comentario",
+    "c": "Depois de responder, o gabarito vem com o comentário."
+   },
+   {
+    "p": "concursos/04-resumos",
+    "c": "Aba de resumos por matéria."
+   },
+   {
+    "p": "concursos/05-leis",
+    "c": "Aba com as leis do edital."
+   },
+   {
+    "p": "concursos/06-sefaz",
+    "c": "Simulado da SEFAZ-CE."
+   }
+  ],
+  "nota": "",
+  "capa": "concursos/01-escolha",
+  "ilus": false
+ },
+ {
+  "slug": "lean-construction-game",
+  "nome": "Lean Construction Game",
+  "tipo": "open",
+  "sel": "Aberta · com código de sessão",
+  "url": "https://lean-construction-game.vercel.app/",
+  "cta": "Abrir o jogo",
+  "lead": "Jogo em equipe para ensinar Lean e Kanban aplicados a obras. Cada equipe entra com o código de sessão que a professora fornece e passa por três checkpoints com estudos de caso.",
+  "curto": "Jogo em equipe com três checkpoints de estudo de caso, para a sala de aula.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Código de sessão da professora"
+   },
+   {
+    "k": "Formato",
+    "v": "Equipes, em sala de aula"
+   },
+   {
+    "k": "Etapas",
+    "v": "3 checkpoints"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Entrada por equipe",
+    "d": "A turma se identifica com o código da sessão e o nome da construtora."
+   },
+   {
+    "t": "Três checkpoints",
+    "d": "Cada um traz um caso para analisar e responder em grupo."
+   },
+   {
+    "t": "Pensado para a aula",
+    "d": "Apoia a disciplina de Gestão Lean na Construção Civil."
+   }
+  ],
+  "shots": [
+   {
+    "p": "lean/01-inicio",
+    "c": "Seleção do checkpoint, depois de entrar com a equipe."
+   },
+   {
+    "p": "lean/02-checkpoint-1",
+    "c": "Checkpoint 1: o caso e o campo de resposta."
+   },
+   {
+    "p": "lean/03-checkpoint-2",
+    "c": "Checkpoint 2."
+   },
+   {
+    "p": "lean/04-checkpoint-3",
+    "c": "Checkpoint 3."
+   }
+  ],
+  "nota": "As capturas usam uma equipe de exemplo. Nenhuma resposta foi enviada.",
+  "capa": "lean/01-inicio",
+  "ilus": false
+ },
+ {
+  "slug": "professor-enade",
+  "nome": "PROFESSOR-ENADE",
+  "tipo": "desc",
+  "sel": "Só descrição · acesso com login",
+  "url": null,
+  "cta": "",
+  "lead": "Gerador de questões no estilo ENADE com IA. Parte da encomenda editorial (portaria, curso, perfil) e entrega itens com rubrica, prontos para a prova.",
+  "curto": "Gera itens no estilo ENADE a partir de uma encomenda editorial, com a rubrica de correção.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Com login, não público"
+   },
+   {
+    "k": "Uso",
+    "v": "Elaboração de provas"
+   },
+   {
+    "k": "Feito com",
+    "v": "IA generativa"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Da encomenda à rubrica",
+    "d": "Você descreve a encomenda e a ferramenta devolve itens e critérios de correção."
+   },
+   {
+    "t": "Aderente à portaria",
+    "d": "Estruturado nas diretrizes do exame."
+   },
+   {
+    "t": "Uso docente",
+    "d": "Criada para as minhas disciplinas."
+   }
+  ],
+  "shots": [
+   {
+    "p": "enade/01-apresentacao",
+    "c": "Página de apresentação e entrada."
+   },
+   {
+    "p": "enade/02-como-funciona",
+    "c": "Como funciona."
+   }
+  ],
+  "nota": "Aqui aparece só a página pública de apresentação.",
+  "capa": "enade/01-apresentacao",
+  "ilus": false
+ },
+ {
+  "slug": "paineis-cpa",
+  "nome": "Painéis de avaliação (CPA)",
+  "tipo": "desc",
+  "sel": "Só descrição · uso institucional",
+  "url": null,
+  "cta": "",
+  "ilus": true,
+  "lead": "Painéis para analisar os dados de avaliação institucional da Comissão Própria de Avaliação. Transformam respostas de questionários em indicadores por dimensão e por semestre.",
+  "curto": "Painéis que transformam a avaliação institucional em indicadores por dimensão e semestre.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Institucional, sem link"
+   },
+   {
+    "k": "Dados",
+    "v": "Não são exibidos aqui"
+   },
+   {
+    "k": "Imagem",
+    "v": "Ilustração com dados fictícios"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Visão geral",
+    "d": "Respondentes, adesão e satisfação em uma tela."
+   },
+   {
+    "t": "Por dimensão",
+    "d": "Onde a instituição está acima ou abaixo da meta."
+   },
+   {
+    "t": "Comparativo",
+    "d": "Evolução de um semestre para o outro."
+   }
+  ],
+  "shots": [
+   {
+    "p": "ilustracoes/cpa",
+    "c": "Exemplo de painel. Tela ilustrativa com dados fictícios."
+   }
+  ],
+  "nota": "Os painéis reais usam dados institucionais, que não são publicados.",
+  "capa": "ilustracoes/cpa"
+ },
+ {
+  "slug": "hub-de-demandas",
+  "nome": "Hub interno de demandas",
+  "tipo": "desc",
+  "sel": "Só descrição · uso interno",
+  "url": null,
+  "cta": "",
+  "ilus": true,
+  "lead": "Automação que construí para organizar as minhas demandas como Agile Coach. Cuida da entrada, do acompanhamento e da entrega, para sobrar tempo para o que exige gente.",
+  "curto": "Automação do meu dia a dia como Agile Coach. Nenhum dado é mostrado.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Interno, sem link"
+   },
+   {
+    "k": "Dados",
+    "v": "Não são exibidos aqui"
+   },
+   {
+    "k": "Imagem",
+    "v": "Ilustração com dados fictícios"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Quadro de demandas",
+    "d": "Entrada, análise, automação e entrega em um quadro só."
+   },
+   {
+    "t": "Automatiza o repetitivo",
+    "d": "Resumos, conferências e relatórios saem sozinhos."
+   },
+   {
+    "t": "Privado por desenho",
+    "d": "Roda para uso interno, fora de qualquer repositório público."
+   }
+  ],
+  "shots": [
+   {
+    "p": "ilustracoes/hub-demandas",
+    "c": "Exemplo de quadro. Tela ilustrativa com dados fictícios."
+   }
+  ],
+  "nota": "A ferramenta real trata informações internas, que não são publicadas.",
+  "capa": "ilustracoes/hub-demandas"
+ },
+ {
+  "slug": "treino-da-vic",
+  "nome": "Treino da Vic",
+  "tipo": "desc",
+  "sel": "Só descrição · uso pessoal",
+  "url": null,
+  "cta": "",
+  "ilus": true,
+  "lead": "App pessoal para planejar a semana de treino e registrar cargas e repetições, com a evolução ao longo das semanas.",
+  "curto": "App pessoal para planejar e registrar treinos.",
+  "fatos": [
+   {
+    "k": "Acesso",
+    "v": "Pessoal, sem link"
+   },
+   {
+    "k": "Dados",
+    "v": "Não são exibidos aqui"
+   },
+   {
+    "k": "Imagem",
+    "v": "Ilustração com dados fictícios"
+   }
+  ],
+  "pontos": [
+   {
+    "t": "Semana planejada",
+    "d": "Cada dia com seus exercícios, séries e repetições."
+   },
+   {
+    "t": "Registro de carga",
+    "d": "Anota o que foi feito em cada treino."
+   },
+   {
+    "t": "Evolução",
+    "d": "Mostra o progresso de carga ao longo do tempo."
+   }
+  ],
+  "shots": [
+   {
+    "p": "ilustracoes/treino",
+    "c": "Exemplo de semana. Tela ilustrativa com dados fictícios."
+   }
+  ],
+  "nota": "O app real contém dados pessoais, que não são publicados.",
+  "capa": "ilustracoes/treino"
+ }
+]
