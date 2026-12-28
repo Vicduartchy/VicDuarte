@@ -125,11 +125,11 @@ style: mudança visual/CSS sem alterar comportamento
 
 ## Issues conhecidos (a corrigir)
 
-Lista revisada em 22/08/2026 — vários itens antigos já estavam corrigidos e foram removidos daqui.
-1. `.icon-box-modern` duplicado em `style.css` (~linha 2030) — não verificado nesta revisão
-2. Hero logo com lazy-load desnecessário (bloqueia above-fold) — não verificado nesta revisão
+Lista revisada em 28/12/2026. Nenhum item aberto.
 
-Resolvidos nesta revisão (não reabrir sem checar antes):
+Resolvidos (não reabrir sem checar antes):
+- ~~`.icon-box-modern` com regra mobile duplicada em `style.css`~~ — unificada em um só bloco (60px no mobile, mesmo tamanho efetivo de antes)
+- ~~Hero logo com lazy-load~~ — já usa `fetchpriority="high"`, sem lazy
 - ~~Tags HTML malformadas em index.html/publicacoes.html~~ — sem vazamento de tag hoje
 - ~~Meta description ausente~~ — presente em todas as páginas testadas
 - ~~Copyright 2025~~ — todos os footers em 2026

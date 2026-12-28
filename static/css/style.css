@@ -1733,8 +1733,8 @@ section {
         padding-right: 15px;
     }
     .icon-box-modern {
-        width: 70px;
-        height: 70px;
+        width: 60px;
+        height: 60px;
     }
     .icon-box-modern i {
         font-size: 28px !important;
@@ -2258,12 +2258,6 @@ button:focus,
 @media (max-width: 768px) {
     .min-vh-60 {
         min-height: 50vh !important;
-    }
-    
-    .icon-box-modern {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
     }
 }
 
