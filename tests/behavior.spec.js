@@ -104,8 +104,8 @@ test.describe('Livro e download', () => {
     await page.click('#formLivro button[type=submit]');
     await expect(page).toHaveURL(/\/livro\/obrigada\/$/);
     expect(google, 'Nenhum envio real em teste').toHaveLength(0);
-    const links = await page.locator('main a[href*="drive.google.com"]').count();
-    expect(links).toBeGreaterThanOrEqual(2);
+    const links = await page.locator('main a[href$=".pdf"]').count();
+    expect(links).toBe(2);
   });
 
   test('campo-isca preenchido (robô) não envia nada', async ({ page }) => {
