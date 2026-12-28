@@ -1,0 +1,119 @@
+/* Mobile first: o estilo base é o do celular; telas maiores acrescentam com min-width. */
+main{max-width:1360px;margin:0 auto;padding:96px 16px 32px}
+.crumb{font-size:14px;margin-bottom:18px;overflow-wrap:anywhere}.crumb a{text-decoration:underline;text-underline-offset:3px}.crumb a:hover{color:var(--coral)}
+.ph{margin-bottom:28px}.ph h1{font-size:clamp(38px,11vw,88px);margin:12px 0}.ph .lead{font-size:18px;max-width:680px;opacity:.92}
+.mono.c{color:var(--coral)}
+.muted{opacity:.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.btn{border:0;min-height:44px;justify-content:center}
+.btn-sec{min-height:44px;background:transparent;border:1.5px solid var(--navy);color:var(--navy);padding:10px 20px;font-weight:700}
+.btn-sec:hover:not(:disabled){background:var(--navy);color:var(--fundo)}
+button:disabled{opacity:.35;cursor:default}
+
+.sim{margin-bottom:48px}
+.filtro-bloco{margin-bottom:22px}
+.filtro-papeis{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 6px;scrollbar-width:thin}
+.chip-papel{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:1.5px solid var(--c,#6B7280);background:#fff;color:var(--c,#4b5563);font-weight:700;font-size:15px;white-space:nowrap}
+.chip-papel svg{width:18px;height:18px}
+.chip-papel[aria-pressed=true]{background:var(--c,#4b5563);color:#fff}
+.chip-papel[data-papel="po"]{color:#8a4324}.chip-papel[data-papel="po"][aria-pressed=true]{color:var(--navy)}
+.resumo-papel{font-size:15px;opacity:.8;min-height:1.5em}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+
+/* passos: no celular, uma grade de 3 colunas; o anel só aparece em telas largas */
+.anel-box>svg{display:none}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.passo{display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-start;min-height:84px;padding:10px 4px;background:#fff;border:1.5px solid rgba(9,33,64,.2);text-align:center}
+.passo-ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fundo);color:var(--navy);transition:transform .2s,background .2s}
+.passo-ico svg{width:20px;height:20px}
+.passo-txt{font-size:12.5px;font-weight:700;line-height:1.2}
+.passo.ativo{border-color:var(--cor);background:#fff;box-shadow:inset 0 -4px 0 var(--cor)}
+.passo.ativo .passo-ico{background:var(--cor);color:var(--cor-ico);transform:scale(1.1)}
+.passo.fora{opacity:.4}
+
+.painel{background:#fff;padding:20px 16px;box-shadow:0 2px 0 rgba(9,33,64,.14);min-width:0}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;margin-bottom:12px}
+.pill.artefato{background:var(--rc);color:#7a3a20}.pill.cerimonia{background:var(--navy);color:#fff}.pill.execucao{background:var(--coral);color:#fff}
+.painel h2{font-size:28px;margin-bottom:14px}
+.corpo{font-size:16px;line-height:1.6}.corpo p{margin:0 0 14px}.corpo strong{font-weight:700}
+
+.prio{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px}
+.prio.alta{background:var(--coral);color:#fff}.prio.media{background:var(--rc);color:#7a3a20}.prio.baixa{background:#e5e1d8;color:#4b5563}
+.backlog{list-style:none;display:grid;gap:2px;margin:10px 0 14px}
+.backlog li{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 8px;font-size:15px}
+.backlog li.sel{background:var(--fundo);border-left:4px solid var(--coral)}
+.backlog .nome{flex:1 1 180px}.backlog .flag{font-size:11px;font-weight:700;color:var(--coral);letter-spacing:.06em;text-transform:uppercase}
+
+.fluxo{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.mini{background:var(--fundo);padding:14px 16px}.mini.sprint{background:var(--coral);color:#fff}
+.mini-t{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.mini .linha{display:flex;align-items:center;gap:8px;font-size:14px;padding:5px 0;flex-wrap:wrap}.mini .linha.apaga{opacity:.45}.mini .linha.pega{font-weight:700}
+.pega-t{font-weight:700}
+.seta{align-self:center;font-size:24px;color:var(--coral);transform:rotate(90deg)}
+
+.tarefas{list-style:none;display:grid;margin-top:8px}
+.tarefa{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 4px;background:transparent;border:0;border-bottom:1px solid var(--fundo);text-align:left}
+.caixa{flex:none;width:24px;height:24px;border:1.5px solid #b8b3a7;display:flex;align-items:center;justify-content:center;color:transparent;font-size:15px}
+.tarefa[aria-pressed=true] .caixa{background:var(--coral);border-color:var(--coral);color:#fff}
+.tarefa[aria-pressed=true] .nome{opacity:.6;text-decoration:line-through}
+.tarefa .nome{flex:1}.tarefa .horas{font-size:13px;opacity:.65}
+
+.dia-abas{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.dia{min-height:44px;padding:8px 16px;border:1.5px solid rgba(9,33,64,.25);background:#fff;font-weight:700;font-size:14px}
+.dia[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.dia-card{background:var(--fundo);padding:16px 18px}
+.destaque{background:var(--fundo);border-left:4px solid var(--navy);padding:14px 16px;font-size:15px;margin-top:14px}
+
+.papeis{margin-top:22px;padding-top:18px;border-top:1px solid var(--fundo)}
+.papeis-t{color:#6B7280;margin-bottom:10px}
+.papel{display:flex;gap:12px;padding:10px 8px}
+.papel.nao{opacity:.5}.papel.foco{background:var(--fundo)}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--ic,#fff)}
+.avatar svg{width:18px;height:18px}
+.papel-info{min-width:0}
+.papel-topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.papel-nome{font-weight:700;font-size:15px}
+.nivel{font-size:11px;font-weight:700;padding:2px 8px;letter-spacing:.03em}
+.nivel.lead{background:var(--navy);color:#fff}.nivel.support{background:var(--fundo);color:#4b5563}.nivel.none{border:1px dashed #b8b3a7;color:#6B7280}
+.papel-nota{font-size:14px;opacity:.8;margin:3px 0 0;line-height:1.5}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--fundo)}
+.nav .btn,.nav .btn-sec{flex:1}
+.credito{margin-top:14px;font-size:13px;opacity:.65;text-align:center}
+
+.sobre{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+.privado{margin-bottom:24px}
+
+@media(min-width:600px){
+  main{padding:112px 28px 40px}
+  .ph .lead{font-size:20px}
+  .passos{grid-template-columns:repeat(6,1fr)}
+  .filtro-papeis{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0}
+  .painel{padding:28px 28px}
+  .fluxo{flex-direction:row;align-items:stretch}.fluxo .mini{flex:1}.seta{transform:none;align-self:center}
+  .nav .btn,.nav .btn-sec{flex:none}
+  .sobre{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ≥ 960px: anel com os botões em volta, painel ao lado */
+@media(min-width:960px){
+  main{padding:128px 48px 40px}
+  .layout{grid-template-columns:480px minmax(0,1fr);gap:36px}
+  .anel-box{position:relative;aspect-ratio:1}
+  .anel-box>svg{display:block;width:100%;height:100%;overflow:visible}
+  .fatia{cursor:pointer;transition:opacity .2s,transform .25s}
+  .centro-t{font-size:26px;font-weight:800;fill:var(--navy)}
+  .centro-s{font-size:12px;letter-spacing:.04em}
+  .passos{display:block;position:absolute;inset:0;pointer-events:none}
+  .passo{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);pointer-events:auto;background:transparent;border:0;min-height:0;width:104px;padding:0;box-shadow:none}
+  .passo.ativo{box-shadow:none;background:transparent}
+  .passo-ico{background:#fff;border:1.5px solid rgba(9,33,64,.15);box-shadow:0 2px 6px rgba(9,33,64,.1)}
+  .passo-txt{font-size:12px}
+  .painel{padding:34px 38px;min-height:420px}
+  .painel h2{font-size:32px}
+}
+
+@media(prefers-reduced-motion:reduce){.fatia,.passo-ico{transition:none}}

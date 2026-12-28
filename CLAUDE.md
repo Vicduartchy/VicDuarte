@@ -6,7 +6,7 @@ Site estático de Victoria Duarte — professora e Agile Coach, gerado com Astro
 
 - Astro (saída estática) + CSS e JS próprios, sem Bootstrap e sem CDN nas páginas novas
 - Paleta: navy `#092140`, coral `#BF452A`, `#D99789`, `#F2C5BB`, fundo `#F2F2F2`; fonte Bricolage Grotesque hospedada no próprio site
-- Páginas antigas (PROFESSOR-ENADE, Simulador de Sprint, Concursos) continuam em `public/` com Bootstrap/CDN até serem refeitas
+- Concursos e Simulador de Sprint já foram refeitos em Astro (mobile first, sem Bootstrap/CDN). Só o PROFESSOR-ENADE continua em `public/` com Bootstrap/CDN até ser refeito
 - Hospedagem: Vercel (`vicduarte.site`)
 - Repo: `github.com/Vicduartchy/VicDuarte`
 
@@ -32,18 +32,22 @@ Site estático de Victoria Duarte — professora e Agile Coach, gerado com Astro
 - Vercel Hobby (hospedagem + função serverless)
 - Gemini API via chave gratuita (`GEMINI_API_KEY`), tier gratuito do Google AI Studio
 
+## Regra de design: mobile first
+
+O site é pensado primeiro para o celular e depois se adapta ao desktop. CSS novo começa no estilo do celular (390 px) e só acrescenta com `@media(min-width:...)`. Alvos de toque com pelo menos 44 px, sem rolagem lateral. `tests/mobile.spec.js` confere isso em todas as páginas novas.
+
 ## Arquivos principais
 
 ```
 astro.config.mjs               # Configuração do Astro (estático, sem CSS/JS inline)
 src/layouts/Base.astro         # Estrutura comum: cabeçalho, rodapé, scripts
 src/components/                # Header.astro (menu e item ativo) e Footer.astro
-src/pages/                     # Páginas novas: index, experimentacoes/, livro/, contato/, consultorias/, palestras/, publicacoes/, alunos/
+src/pages/                     # Páginas novas: index, experimentacoes/, livro/, contato/, consultorias/, palestras/, publicacoes/, alunos/, concursos/, simulador-sprint/
 src/data/ferramentas.json      # Ferramentas (textos, imagens, links): uma ferramenta nova = um bloco neste arquivo
 src/data/publicacoes.json      # Os 12 posts do LinkedIn
-src/styles/ · src/scripts/     # CSS e JS do site novo (site.js, forms.js, filtro.js, tools.js)
+src/styles/ · src/scripts/     # CSS e JS do site novo (site.js, forms.js, filtro.js, tools.js, concursos.js, simulador.js)
 public/assets/                 # Logo, fonte, fotos e capturas em WebP (use scripts/otimizar-imagens.mjs)
-public/professor-enade.html · simulador-sprint.html · concursos/ · static/   # Páginas antigas, mantidas como estavam
+public/professor-enade.html · concursos/data/ · static/   # PROFESSOR-ENADE (antigo) e os JSON de questões dos Concursos
 api/                           # Funções serverless (Gemini, métricas)
 tests/                         # Playwright: navegação, integridade, comportamento, segurança, PROFESSOR-ENADE
 ```
@@ -111,7 +115,7 @@ Team: `vic-duartes-projects` (`team_8IfJWZ6dAMniwjiT22ARaIxF`)
 
 Prioridade alta do projeto (definida em 28/12/2026). Regras já aplicadas e que devem ser mantidas:
 
-- **Cabeçalhos** em `vercel.json`: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. As páginas novas têm CSP completa **enforçada** (`script-src 'self'`, sem `unsafe-inline` em scripts, sem CDN; só `docs.google.com` em `connect-src` e `form-action`). As páginas antigas (`professor-enade`, `simulador-sprint`, `concursos`) mantêm a CSP parcial + Report-Only até serem refeitas. Nunca adicionar script inline, `onclick` ou CDN em página nova: `tests/seguranca.spec.js` falha.
+- **Cabeçalhos** em `vercel.json`: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. As páginas novas têm CSP completa **enforçada** (`script-src 'self'`, sem `unsafe-inline` em scripts, sem CDN; só `docs.google.com` em `connect-src` e `form-action`). A página antiga (`professor-enade`) mantém a CSP parcial + Report-Only até serem refeitas. Nunca adicionar script inline, `onclick` ou CDN em página nova: `tests/seguranca.spec.js` falha.
 - **SRI**: todo `<link>`/`<script>` de CDN leva `integrity` + `crossorigin="anonymous"`, com versão fixa. Ao trocar a versão de Bootstrap ou Font Awesome, recalcular o hash (sha384).
 - **Dependências**: `npm audit` zerado em 28/12/2026. Rodar `npm audit` antes de cada release.
 - Nunca colocar segredos no código. A chave web do Firebase é pública por natureza; a restrição por domínio é feita no Google Cloud.
