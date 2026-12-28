@@ -1,6 +1,6 @@
 # 🌟 Vic Duarte - Site Profissional
 
-[![Deploy Status](https://img.shields.io/badge/deploy-vercel-black?logo=vercel)](https://vicduarte.site)
+[![Deploy Status](https://img.shields.io/badge/deploy-vercel-black?logo=vercel)](https://vicduarte.com.br)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > Site profissional de Victoria Duarte - Especialista em Gestão de Projetos, Agilidade e Liderança
@@ -9,7 +9,7 @@
 
 Site profissional multi-páginas desenvolvido para apresentar o portfólio, disciplinas, consultorias, palestras e publicações de Vic Duarte, professora de pós-graduação e especialista em metodologias ágeis e inteligência artificial aplicada à gestão de projetos.
 
-**🌐 Acesse:** [vicduarte.site](https://vicduarte.site)
+**🌐 Acesse:** [vicduarte.com.br](https://vicduarte.com.br)
 
 ## ✨ Funcionalidades
 
@@ -82,7 +82,7 @@ O site é automaticamente deployado no Vercel a cada push na branch `main`.
 
 O PROFESSOR-ENADE chama a **API nativa do Gemini** (`generativelanguage.googleapis.com`) diretamente pela função serverless, autenticando com a variável de ambiente `GEMINI_API_KEY` (gerada gratuitamente no Google AI Studio). A chave nunca é exposta no navegador.
 
-**URL de produção:** [vicduarte.site](https://vicduarte.site)
+**URL de produção:** [vicduarte.com.br](https://vicduarte.com.br)
 
 ## 📄 Licença
 
@@ -95,7 +95,7 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 ### 🔗 Conecte-se
 
 - **LinkedIn:** [Vic Duarte](https://www.linkedin.com/in/vic-duarte/)
-- **Site:** [vicduarte.site](https://vicduarte.site)
+- **Site:** [vicduarte.com.br](https://vicduarte.com.br)
 - **E-mail:** contato@vicduarte.site
 
 ---

@@ -564,7 +564,7 @@
             lines.push('', '### Critérios de correção', '');
             item.correctionCriteria.forEach(entry => lines.push(`- ${entry}`));
         }
-        lines.push('', '---', `Gerado em vicduarte.site com ${result.model}. Revisão docente obrigatória.`);
+        lines.push('', '---', `Gerado em vicduarte.com.br com ${result.model}. Revisão docente obrigatória.`);
         return lines.join('\n');
     }
 

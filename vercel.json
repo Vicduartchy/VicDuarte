@@ -69,6 +69,7 @@
     }
   ],
   "redirects": [
+    {"source": "/(.*)", "has": [{"type": "host", "value": "vic-duarte-site.vercel.app"}], "destination": "https://vicduarte.com.br/$1", "permanent": false},
     {"source": "/simulador-sprint.html", "destination": "/simulador-sprint/", "permanent": true},
     { "source": "/concursos/index.html", "destination": "/concursos/", "permanent": true },
     { "source": "/concursos/:id(alece|tjce|sefaz)/index.html", "destination": "/concursos/:id/", "permanent": true },

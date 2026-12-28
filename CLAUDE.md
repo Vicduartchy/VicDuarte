@@ -7,7 +7,7 @@ Site estático de Victoria Duarte — professora e Agile Coach, gerado com Astro
 - Astro (saída estática) + CSS e JS próprios, sem Bootstrap e sem CDN nas páginas novas
 - Paleta: navy `#092140`, coral `#BF452A`, `#D99789`, `#F2C5BB`, fundo `#F2F2F2`; fonte Bricolage Grotesque hospedada no próprio site
 - Concursos e Simulador de Sprint já foram refeitos em Astro (mobile first, sem Bootstrap/CDN). Só o PROFESSOR-ENADE continua em `public/` com Bootstrap/CDN até ser refeito
-- Hospedagem: Vercel (`vicduarte.site`)
+- Hospedagem: Vercel (domínio `vicduarte.com.br`, registrado no Registro.br; DNS na zona do Registro.br)
 - Repo: `github.com/Vicduartchy/VicDuarte`
 
 ## Restrição básica do projeto: tudo em plano gratuito
