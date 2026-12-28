@@ -96,7 +96,7 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 - **LinkedIn:** [Vic Duarte](https://www.linkedin.com/in/vic-duarte/)
 - **Site:** [vicduarte.com.br](https://vicduarte.com.br)
-- **E-mail:** contato@vicduarte.site
+- **Contato:** [vicduarte.com.br/contato](https://vicduarte.com.br/contato/)
 
 ---
 
