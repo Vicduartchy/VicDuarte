@@ -107,6 +107,15 @@ gh pr merge --squash --delete-branch
 Vercel project ID: `prj_5MGmD0siE0ztl2WT2qUjxz6gxRAU`  
 Team: `vic-duartes-projects` (`team_8IfJWZ6dAMniwjiT22ARaIxF`)
 
+## Segurança
+
+Prioridade alta do projeto (definida em 28/12/2026). Regras já aplicadas e que devem ser mantidas:
+
+- **Cabeçalhos** em `vercel.json`: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. A CSP enforçada cobre `base-uri`, `object-src`, `frame-ancestors` e `form-action`. A política completa (scripts, estilos, conexões) está em `Content-Security-Policy-Report-Only` e ainda precisa virar enforçada, depois de tirar scripts inline e `onload` inline.
+- **SRI**: todo `<link>`/`<script>` de CDN leva `integrity` + `crossorigin="anonymous"`, com versão fixa. Ao trocar a versão de Bootstrap ou Font Awesome, recalcular o hash (sha384).
+- **Dependências**: `npm audit` zerado em 28/12/2026. Rodar `npm audit` antes de cada release.
+- Nunca colocar segredos no código. A chave web do Firebase é pública por natureza; a restrição por domínio é feita no Google Cloud.
+
 ## Convenção de commits
 
 Seguir o padrão já estabelecido no histórico:
