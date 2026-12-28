@@ -1,0 +1,51 @@
+---
+import { readFileSync } from "node:fs";
+import Base from "../../layouts/Base.astro";
+import "../../styles/concursos.css";
+import concursos from "../../data/concursos.json";
+const dados = (n) => JSON.parse(readFileSync(`public/concursos/data/${n}.json`, "utf-8"));
+const leis = dados("leis").leis;
+const cards = concursos.map((c) => {
+  const q = dados(`questoes-${c.id}`).questoes;
+  return { ...c, questoes: q.length, materias: new Set(q.map((x) => x.materia)).size, leis: leis.filter((l) => l.concursos.includes(c.id)).length };
+});
+const totais = Object.fromEntries(cards.map((c) => [c.id, c.questoes]));
+const soma = cards.reduce((a, c) => a + c.questoes, 0);
+---
+<Base titulo="Concursos CE 2026 · Banco de questões · Vic Duarte" descricao="Banco de questões gratuito para ALECE 2026, TJ-CE 2026 e SEFAZ-CE 2026, com pontos, nível e resumos por matéria." active="exp">
+<main id="conteudo" data-indice>
+<nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / <a href="/experimentacoes/">Experimentações com IA</a> / Concursos</nav>
+<section class="ph"><div class="mono c">Aberta · gratuita</div><h1>Concursos Ceará 2026</h1><p class="lead">{soma} questões comentadas, com pontos e nível. O sistema nunca repete uma questão que você já respondeu.</p></section>
+
+<section class="sec"><div class="grade3">
+{cards.map((c, i) => (
+<a class={"pi cd " + (i === 1 ? "rc" : "")} href={`/concursos/${c.id}/`} style={`--d:${i * 0.08}s`}>
+<span class="mono">{c.nome.split(" ")[0]}</span><h2>{c.nome}</h2><p class="orgao">{c.orgao}</p>
+<div class="fatos"><span>{c.materias} matérias</span><span>{c.questoes} questões</span><span>{c.leis} leis</span></div>
+<div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label={`Progresso em ${c.nome}`}><i id={`hub-prog-${c.id}`}></i></div>
+<small id={`hub-prog-${c.id}-label`}>0% respondidas</small>
+<span class="btn">Estudar agora →</span>
+</a>
+))}
+</div></section>
+
+<section class="sec"><div class="mono c">Como funciona</div><h2>Estude no seu ritmo</h2><div class="apr">
+<div><h3>Sem repetição</h3><p>O sistema lembra quais questões você já viu e prioriza as novas a cada sessão.</p></div>
+<div><h3>Pontos e nível</h3><p>Acertos rendem pontos, sequências valem em dobro e o nível sobe de Calouro até Elite.</p></div>
+<div><h3>Resumos inclusos</h3><p>Cada matéria tem um resumo com pontos-chave, artigos importantes e macetes.</p></div>
+<div><h3>Seu progresso fica no seu navegador</h3><p>Nada é enviado para servidor nenhum e não há cadastro. Limpar os dados do navegador apaga o progresso.</p></div>
+</div></section>
+
+<section class="sec" id="leis-edital"><div class="mono c">Leis do edital</div><h2>Marque as que já estudou</h2>
+{cards.map((c) => (
+<details class="resumo">
+<summary>{c.nome}<span class="lado" id={`leis-prog-${c.id}`}>0/{c.leis} lidas</span></summary>
+<div class="conteudo"><div class="leis-lista" id={`leis-hub-${c.id}`}><p class="muted">Carregando…</p></div></div>
+</details>
+))}
+</section>
+<script type="application/json" id="totais" set:html={JSON.stringify(totais)}></script>
+</main>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script>import "../../scripts/concursos.js";</script>
+</Base>

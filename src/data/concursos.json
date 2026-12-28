@@ -1,0 +1,5 @@
+[
+  { "id": "alece", "nome": "ALECE 2026", "orgao": "Assembleia Legislativa do Estado do Ceará", "descricao": "Banco de questões gratuito para o concurso da ALECE 2026. Quiz interativo com pontos e nível." },
+  { "id": "tjce", "nome": "TJ-CE 2026", "orgao": "Tribunal de Justiça do Estado do Ceará", "descricao": "Banco de questões gratuito para o concurso do TJ-CE 2026. Quiz interativo com pontos e nível." },
+  { "id": "sefaz", "nome": "SEFAZ-CE 2026", "orgao": "Secretaria da Fazenda do Estado do Ceará", "descricao": "Banco de questões gratuito para o concurso da SEFAZ-CE 2026. Quiz interativo com pontos e nível." }
+]
