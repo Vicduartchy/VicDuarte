@@ -13,7 +13,7 @@ import {
 import { isAllowedDomain, mapAuthError } from './professor-enade-auth-helpers.js';
 
 const firebaseConfig = {
-    apiKey: 'AIzaSyD3DR_mG7sqJuo67YswRGx5vnGNiw2QcCM',
+    apiKey: 'AIzaSyBmFVcRx3Jl8wfdig44M7f0GDbiE9jmdtQ',
     authDomain: 'professor-enade-vicduarte.firebaseapp.com',
     projectId: 'professor-enade-vicduarte',
     storageBucket: 'professor-enade-vicduarte.firebasestorage.app',
