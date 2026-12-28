@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test';
 const erros = (page) => {
   const lista = [];
   page.on('pageerror', (e) => lista.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') lista.push(m.text()); });
+  // o script do Vercel Web Analytics só existe na Vercel; o 404 local não conta como erro
+  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/_vercel/insights')) lista.push(m.text()); });
   return lista;
 };
 
