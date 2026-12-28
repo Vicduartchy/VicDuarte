@@ -2,71 +2,49 @@ import { test, expect } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PAGINAS_NOVAS } from './paginas.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-
-const PAGES = [
-  'index.html',
-  'consultorias.html',
-  'disciplinas.html',
-  'livro.html',
-  'download-livro.html',
-  'palestras.html',
-  'publicacoes.html',
-  'ferramentas.html',
-  'professor-enade.html',
-];
-
+const DIST = path.resolve(__dirname, '..', 'dist');
 const TAG_LEAK = /\/h[1-6]>|\/p>|\/div>|\/span>|\/li>|\/a>/;
+const arquivo = (url) => path.join(DIST, url, 'index.html');
 
-for (const pageName of PAGES) {
-  test(`${pageName}: sem texto de tag vazado`, async () => {
-    const rawHtml = fs.readFileSync(path.join(ROOT, pageName), 'utf-8');
-    // Strip proper tags (anything with < before >) leaving orphaned /tag> text visible
-    const textOnly = rawHtml.replace(/<[^>]+>/g, ' ');
-    expect(TAG_LEAK.test(textOnly), `Texto de tag HTML vazado encontrado em ${pageName}`).toBe(false);
+for (const url of PAGINAS_NOVAS) {
+  test(`${url}: sem texto de tag vazado`, async () => {
+    const bruto = fs.readFileSync(arquivo(url), 'utf-8');
+    const texto = bruto.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
+    expect(TAG_LEAK.test(texto), `Texto de tag HTML vazado em ${url}`).toBe(false);
   });
 
-  test(`${pageName}: meta description presente e não vazia`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    const content = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(content, `Meta description ausente ou vazia em ${pageName}`).toBeTruthy();
-    expect(content.trim().length).toBeGreaterThan(10);
+  test(`${url}: meta description presente`, async ({ page }) => {
+    await page.goto(url);
+    const c = await page.locator('meta[name="description"]').getAttribute('content');
+    expect((c ?? '').trim().length).toBeGreaterThan(10);
   });
 
-  test(`${pageName}: footer contém copyright 2026`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    const footerText = await page.locator('footer.footer-section').innerText();
-    expect(footerText, `Copyright desatualizado em ${pageName}`).toContain('2026');
+  test(`${url}: estrutura única (1 cabeçalho, 1 main, 1 rodapé, 1 h1)`, async ({ page }) => {
+    await page.goto(url);
+    expect(await page.locator('header.site').count()).toBe(1);
+    expect(await page.locator('main#conteudo').count()).toBe(1);
+    expect(await page.locator('footer.foot').count()).toBe(1);
+    expect(await page.locator('h1').count(), `${url}: deve ter exatamente um h1`).toBe(1);
   });
 
-  test(`${pageName}: estrutura única (1 footer, máx 1 header)`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    const footers = await page.locator('footer.footer-section').count();
-    const headers = await page.locator('header').count();
-    expect(footers, `${pageName}: footer-section ausente ou duplicado`).toBe(1);
-    // Pages use <header> as semantic section headers inside <section> tags (HTML5 sectioning),
-    // so multiple <header> elements per page are valid (e.g. index.html and livro.html have 2).
-    // download-livro.html has 0. Allow 0-2 section headers.
-    expect(headers, `${pageName}: mais de 2 headers de seção`).toBeLessThanOrEqual(2);
+  test(`${url}: todas as imagens têm alt e carregam`, async ({ page }) => {
+    await page.goto(url);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); }
+    });
+    await page.waitForTimeout(300);
+    const problemas = await page.evaluate(() => [...document.images]
+      .filter((i) => i.getAttribute('src') && (!i.hasAttribute('alt') || (i.complete && i.naturalWidth === 0)))
+      .map((i) => i.getAttribute('src')));
+    expect(problemas, `${url}: imagens com problema`).toEqual([]);
   });
 }
 
-test('index.html: hero logo não usa lazy-load (acima do fold)', async ({ page }) => {
-  await page.goto('/index.html');
-  const heroLogo = page.locator('img.hero-logo');
-  const classes = await heroLogo.getAttribute('class') ?? '';
-  expect(classes, 'Hero logo não deve ter classe lazy-img').not.toContain('lazy-img');
-});
-
-test('index.html: sem definição duplicada de icon-box-modern com border-radius 50%', async ({ page }) => {
-  await page.goto('/index.html');
-  const borderRadius = await page.evaluate(() => {
-    const el = document.querySelector('.icon-box-modern');
-    if (!el) return null;
-    return window.getComputedStyle(el).borderRadius;
-  });
-  if (borderRadius !== null) {
-    expect(borderRadius, '.icon-box-modern não deve ser círculo (50%)').not.toBe('50%');
+test('palavra proibida "coacheia" não aparece em nenhuma página', async () => {
+  for (const url of PAGINAS_NOVAS) {
+    expect(fs.readFileSync(arquivo(url), 'utf-8').toLowerCase()).not.toContain('coacheia');
   }
 });

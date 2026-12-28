@@ -1,0 +1,21 @@
+main{max-width:1360px;margin:0 auto;padding:128px 48px 90px}
+.hd{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;margin-bottom:34px}
+.hd h1{font-size:clamp(46px,6.4vw,100px);margin:14px 0 0}.hd p{font-size:20px;max-width:440px;opacity:.9}
+.filt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px;position:sticky;top:78px;z-index:20;background:var(--fundo);padding:10px 0}
+.filt button{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--navy);background:transparent;color:var(--navy);padding:0 20px;min-height:44px;cursor:pointer;transition:background .25s,color .25s}
+.filt button:hover,.filt button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px}
+.pc{display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.pc.fora{display:none}
+.pc .frame{box-shadow:8px 8px 0 var(--rc);transition:box-shadow .35s}.pc .frame img{transition:transform .9s cubic-bezier(.2,.8,.2,1),object-position 2.4s ease}
+.pc:hover{transform:translateY(-8px)}.pc:hover .frame,.pc:focus-visible .frame{box-shadow:14px 14px 0 var(--coral)}.pc:hover .frame img{transform:scale(1.04);object-position:50% 40%}
+.pc .ct{padding:20px 2px 0}.pc .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.pc .n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--coral)}
+.pc .st{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;padding:4px 9px}.pc .st.d{background:transparent;color:var(--navy);border:2px dashed var(--navy)}
+.pc h2{font-size:28px;margin-bottom:6px}.pc p{font-size:16px;line-height:1.5;margin-bottom:10px;max-width:460px}
+.pc .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.pc .qt{font-size:13px;opacity:.7;margin-left:12px;font-weight:500}
+.nota2{margin-top:56px;border-top:3px solid var(--navy);padding-top:18px;max-width:700px;font-size:15px}
+@media(max-width:1000px){.pg{grid-template-columns:1fr 1fr}.hd{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:104px 22px 60px}.pg{grid-template-columns:1fr}.filt{top:70px}}
+@media(prefers-reduced-motion:reduce){.pc,.pc .frame img{transition:none}}

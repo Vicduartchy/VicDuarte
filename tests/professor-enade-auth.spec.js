@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { isAllowedDomain, mapAuthError } from '../static/js/professor-enade-auth-helpers.js';
+import { isAllowedDomain, mapAuthError } from '../public/static/js/professor-enade-auth-helpers.js';
 
 test.describe('isAllowedDomain', () => {
   test('aceita e-mail @unichristus.edu.br', () => {

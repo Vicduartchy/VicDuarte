@@ -1,84 +1,165 @@
 import { test, expect } from '@playwright/test';
+import { FERRAMENTAS } from './paginas.js';
 
-test.describe('Back-to-Top', () => {
-  test('invisível no topo da página', async ({ page }) => {
-    await page.goto('/index.html');
-    const btn = page.locator('#backToTop');
-    await expect(btn).toBeAttached();
-    const classes = await btn.getAttribute('class') ?? '';
-    expect(classes, '#backToTop não deve ter classe "show" no topo').not.toContain('show');
+// Nenhum teste envia dados de verdade: fora do site publicado o envio fica desligado.
+function vigiarGoogle(page) {
+  const pedidos = [];
+  page.on('request', (r) => { if (/docs\.google\.com|drive\.google\.com/.test(r.url())) pedidos.push(r.url()); });
+  return pedidos;
+}
+
+test.describe('Cabeçalho', () => {
+  test('na home ganha fundo ao rolar a página', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('header.site')).not.toHaveClass(/scrolled/);
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(page.locator('header.site')).toHaveClass(/scrolled/, { timeout: 3000 });
   });
-
-  test('visível após scroll de 500px', async ({ page }) => {
-    await page.goto('/index.html');
-    await page.evaluate(() => window.scrollTo(0, 500));
-    const btn = page.locator('#backToTop');
-    await expect(btn, '#backToTop deve ter classe "show" após scroll').toHaveClass(/show/, { timeout: 3000 });
-  });
-
-  test('volta ao topo ao clicar', async ({ page }) => {
-    await page.goto('/index.html');
-    await page.evaluate(() => window.scrollTo(0, 800));
-    const btn = page.locator('#backToTop');
-    await expect(btn).toHaveClass(/show/, { timeout: 3000 });
-    await btn.click({ force: true });
-    await page.waitForTimeout(700);
-    const scrollY = await page.evaluate(() => window.scrollY);
-    expect(scrollY, 'Página deve retornar ao topo após clique').toBe(0);
+  test('na home o menu mostra a seção visível', async ({ page }) => {
+    await page.goto('/#quadro');
+    await page.waitForTimeout(800);
+    await expect(page.locator('header.site nav a.on')).toHaveText('O quadro');
   });
 });
 
-test.describe('Modal de Download', () => {
-  for (const pageName of ['index.html', 'livro.html']) {
-    test(`${pageName}: modal abre ao clicar no botão`, async ({ page }) => {
-      await page.goto(`/${pageName}`);
-      await page.locator('[data-bs-target="#downloadModal"]').first().click();
-      await expect(page.locator('#downloadModal')).toBeVisible({ timeout: 3000 });
-    });
-
-    test(`${pageName}: modal fecha com botão X`, async ({ page }) => {
-      await page.goto(`/${pageName}`);
-      await page.locator('[data-bs-target="#downloadModal"]').first().click();
-      await expect(page.locator('#downloadModal')).toBeVisible({ timeout: 3000 });
-      // Bootstrap ignora o fechamento enquanto a transição de abertura está ativa.
-      await page.waitForTimeout(400);
-      await page.locator('#downloadModal [data-bs-dismiss="modal"]').click();
-      await expect(page.locator('#downloadModal')).not.toBeVisible({ timeout: 3000 });
-    });
-  }
-});
-
-test.describe('Navbar Scroll', () => {
-  test('sem classe navbar-scrolled no topo', async ({ page }) => {
-    await page.goto('/index.html');
-    const navbar = page.locator('nav.navbar');
-    const classes = await navbar.getAttribute('class') ?? '';
-    expect(classes).not.toContain('navbar-scrolled');
+test.describe('Experimentações com IA', () => {
+  test('lista todas as ferramentas e filtra por tipo', async ({ page }) => {
+    await page.goto('/experimentacoes/');
+    await expect(page.locator('.pc')).toHaveCount(FERRAMENTAS.length);
+    await page.click('button[data-f=desc]');
+    const descritas = FERRAMENTAS.filter((t) => t.tipo === 'desc').length;
+    await expect(page.locator('.pc:not(.fora)')).toHaveCount(descritas);
+    await page.click('button[data-f=open]');
+    await expect(page.locator('.pc:not(.fora)')).toHaveCount(FERRAMENTAS.length - descritas);
   });
 
-  test('com classe navbar-scrolled após scroll de 100px', async ({ page }) => {
-    await page.goto('/index.html');
-    await page.evaluate(() => window.scrollTo(0, 100));
-    await page.waitForTimeout(300);
-    const navbar = page.locator('nav.navbar');
-    await expect(navbar).toHaveClass(/navbar-scrolled/);
-  });
-});
-
-test.describe('Lazy Load de Imagens', () => {
-  test('imagens com data-src carregam ao entrar no viewport', async ({ page }) => {
-    await page.goto('/index.html');
-
-    const lazyImgs = page.locator('img[data-src]:not(.hero-logo)');
-    const count = await lazyImgs.count();
-    if (count === 0) return;
-
-    for (let i = 0; i < count; i++) {
-      await lazyImgs.nth(i).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(150);
+  test('só as ferramentas abertas têm botão de acesso externo', async ({ page }) => {
+    for (const t of FERRAMENTAS) {
+      await page.goto(`/experimentacoes/${t.slug}/`);
+      const externos = page.locator('.btns a[target="_blank"]');
+      await expect(externos, t.slug).toHaveCount(t.url ? 1 : 0);
     }
-
-    const unloaded = await page.locator('img[data-src]:not(.loaded):not(.hero-logo)').count();
-    expect(unloaded, `${unloaded} imagens lazy não carregaram após scroll`).toBe(0);
   });
+
+  test('imagem ampliada abre, navega com setas e fecha com Esc devolvendo o foco', async ({ page }) => {
+    await page.goto('/experimentacoes/quickflow/');
+    const botao = page.locator('.gal .zoom').nth(1);
+    await botao.click();
+    const lb = page.locator('#lb');
+    await expect(lb).toHaveJSProperty('open', true);
+    const legenda1 = await page.locator('#lbc').innerText();
+    await page.keyboard.press('ArrowRight');
+    expect(await page.locator('#lbc').innerText()).not.toBe(legenda1);
+    await page.keyboard.press('Escape');
+    await expect(lb).toHaveJSProperty('open', false);
+    await expect(botao).toBeFocused();
+  });
+
+  test('o anterior e o próximo percorrem todas as ferramentas', async ({ page }) => {
+    let url = `/experimentacoes/${FERRAMENTAS[0].slug}/`;
+    const vistos = new Set();
+    for (let i = 0; i < FERRAMENTAS.length; i++) {
+      await page.goto(url); vistos.add(url);
+      url = await page.locator('.nav2 a').last().getAttribute('href');
+    }
+    expect(vistos.size).toBe(FERRAMENTAS.length);
+  });
+});
+
+test.describe('Publicações', () => {
+  test('mostra 12 posts e filtra por tema', async ({ page }) => {
+    await page.goto('/publicacoes/');
+    await expect(page.locator('.pu')).toHaveCount(12);
+    await page.click('button[data-f=Kanban]');
+    const visiveis = await page.locator('.pu:not(.fora)').count();
+    expect(visiveis).toBeGreaterThan(0);
+    expect(visiveis).toBeLessThan(12);
+    for (const a of await page.locator('.pu .go').all()) expect(await a.getAttribute('href')).toMatch(/^https:\/\/www\.linkedin\.com\//);
+  });
+});
+
+test.describe('Livro e download', () => {
+  test('os links de compra apontam para a Amazon', async ({ page }) => {
+    await page.goto('/livro/');
+    const amazon = await page.locator('a[href*="amzn.to"], a[href*="amazon.com"]').count();
+    expect(amazon).toBeGreaterThan(0);
+  });
+
+  test('janela de download abre pelo endereço #baixar e bloqueia envio vazio', async ({ page }) => {
+    const google = vigiarGoogle(page);
+    await page.goto('/livro/#baixar');
+    await expect(page.locator('#dlg')).toHaveJSProperty('open', true);
+    await page.click('#formLivro button[type=submit]');
+    await expect(page).toHaveURL(/\/livro\/#baixar$/);
+    expect(google).toHaveLength(0);
+  });
+
+  test('formulário preenchido leva à página de obrigada sem enviar nada fora do site publicado', async ({ page }) => {
+    const google = vigiarGoogle(page);
+    await page.goto('/livro/#baixar');
+    await page.fill('input[name="entry.1746462435"]', 'Pessoa de Teste');
+    await page.fill('input[name="entry.846743974"]', 'teste@example.com');
+    await page.fill('input[name="entry.820066556"]', '85999999999');
+    await page.check('input[name="entry.1299440820"][value="Sim - yes"]');
+    await page.click('#formLivro button[type=submit]');
+    await expect(page).toHaveURL(/\/livro\/obrigada\/$/);
+    expect(google, 'Nenhum envio real em teste').toHaveLength(0);
+    const links = await page.locator('main a[href*="drive.google.com"]').count();
+    expect(links).toBeGreaterThanOrEqual(2);
+  });
+
+  test('campo-isca preenchido (robô) não envia nada', async ({ page }) => {
+    const google = vigiarGoogle(page);
+    await page.goto('/livro/#baixar');
+    await page.evaluate(() => { document.querySelector('#formLivro input[name=website]').value = 'spam'; });
+    await page.fill('input[name="entry.1746462435"]', 'Robô');
+    await page.fill('input[name="entry.846743974"]', 'r@example.com');
+    await page.fill('input[name="entry.820066556"]', '85999999999');
+    await page.check('input[name="entry.1299440820"][value="Não - No"]');
+    await page.click('#formLivro button[type=submit]');
+    expect(google).toHaveLength(0);
+  });
+});
+
+test.describe('Contato', () => {
+  test('assunto pelo endereço só aceita valores da lista', async ({ page }) => {
+    await page.goto('/contato/?assunto=palestra');
+    await expect(page.locator('#c-ass')).toHaveValue('palestra');
+    await page.goto('/contato/?assunto=%3Cscript%3Ealert(1)%3C/script%3E');
+    await expect(page.locator('#c-ass')).toHaveValue('');
+  });
+
+  test('o assunto "outro" não existe (não está no Google Form)', async ({ page }) => {
+    await page.goto('/contato/');
+    const valores = await page.locator('#c-ass option').evaluateAll((o) => o.map((x) => x.value));
+    expect(valores).toEqual(['', 'consultoria', 'palestra', 'livro', 'parceria']);
+  });
+
+  test('envio válido mostra aviso e não chama o Google fora do site publicado', async ({ page }) => {
+    const google = vigiarGoogle(page);
+    await page.goto('/contato/');
+    await page.fill('#c-nome', 'Pessoa de Teste');
+    await page.fill('#c-email', 'teste@example.com');
+    await page.selectOption('#c-ass', 'consultoria');
+    await page.fill('#c-msg', 'Mensagem de teste');
+    await page.check('input[name=consentimento]');
+    await page.click('#formContato button[type=submit]');
+    await expect(page.locator('#stContato')).toContainText('Prévia');
+    expect(google).toHaveLength(0);
+  });
+});
+
+test.describe('Alunos', () => {
+  test('botão do caderno fica desativado até existir o link', async ({ page }) => {
+    await page.goto('/alunos/');
+    const botao = page.locator('main a.btn[aria-disabled="true"]');
+    await expect(botao).toHaveCount(1);
+    expect(await botao.getAttribute('href')).toBeNull();
+  });
+});
+
+test('teclado: o primeiro Tab leva ao link "Pular para o conteúdo"', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('a.skip')).toBeFocused();
 });

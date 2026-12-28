@@ -1,0 +1,28 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/base.css";
+import "../styles/site.css";
+const { titulo, descricao = "Vic Duarte: professora e Agile Coach. Gestão ágil de projetos, Kanban, livro e ferramentas feitas com IA.", active = "", home = false, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descricao}>
+<meta name="theme-color" content="#092140">
+{noindex && <meta name="robots" content="noindex">}
+<link rel="icon" href="/assets/favicon.svg">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div id="prog"><img src="/assets/vic-duarte-postit.svg" alt=""></div>
+<Header active={active} home={home} />
+<slot />
+<Footer />
+<slot name="depois" />
+<script>import "../scripts/site.js";</script>
+</body>
+</html>

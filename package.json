@@ -13,10 +13,14 @@
     "test:nav": "playwright test navigation",
     "test:html": "playwright test html-integrity",
     "test:behavior": "playwright test behavior",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",
+    "astro": "^7.5.3",
     "serve": "^14.2.0"
   }
 }

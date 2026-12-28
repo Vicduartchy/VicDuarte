@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import ferramentas from "../../data/ferramentas.json";
+import "../../styles/ferramenta.css";
+import "../../styles/experimentacoes.css";
+const abertas = ferramentas.filter((t) => t.tipo === "open").length;
+const descritas = ferramentas.length - abertas;
+const imagem = (p) => `/assets/ferramentas/${p}.webp`;
+---
+<Base titulo="Experimentações com IA · Vic Duarte" active="exp" descricao="Ferramentas, jogos e painéis que Vic Duarte construiu com IA para ensinar, orientar e organizar o trabalho.">
+<main id="conteudo">
+<div class="hd"><div><div class="mono" style="color:var(--coral)">Experimentações com IA</div><h1>Tudo o que eu construí com Claude</h1></div><p>Ferramentas, jogos e painéis feitos para ensinar, orientar e organizar o meu trabalho. Clique em qualquer uma para ver por dentro.</p></div>
+<div class="filt" role="group" aria-label="Filtrar ferramentas"><button aria-pressed="true" data-f="todas">Todas ({ferramentas.length})</button><button aria-pressed="false" data-f="open">Para usar ({abertas})</button><button aria-pressed="false" data-f="desc">Só descrição ({descritas})</button></div>
+<div class="pg">
+{ferramentas.map((t, k) => (
+<a class="pc" data-r data-k={t.tipo} href={`/experimentacoes/${t.slug}/`} style={`--d:${(k % 3) * 0.08}s`}><div class="frame"><i></i><i></i><i></i><img src={imagem(t.capa)} alt={`Tela de ${t.nome}`} loading="lazy" decoding="async"></div><div class="ct"><div class="top"><span class="n">{String(k + 1).padStart(2, "0")}</span><span class={"st" + (t.tipo === "desc" ? " d" : "")}>{t.tipo === "open" ? "Para usar" : "Só descrição"}</span></div><h2>{t.nome}</h2><p>{t.curto}</p><span class="go">Ver por dentro →</span><span class="qt">{t.shots.length} {t.shots.length === 1 ? "imagem" : "imagens"}</span></div></a>
+))}
+</div>
+<p class="nota2">As ferramentas abertas mantêm a restrição de acesso que já tinham, e nenhum login novo foi criado. As que são institucionais, internas ou pessoais aparecem só com descrição e telas ilustrativas, com dados fictícios.</p></main>
+<script>import "../../scripts/filtro.js";</script>
+</Base>

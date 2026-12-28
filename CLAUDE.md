@@ -1,12 +1,12 @@
 # Vic Duarte — Site Pessoal
 
-Site estático (HTML/CSS/JS puro) de Victoria Duarte — Agile Coach e KCP.
+Site estático de Victoria Duarte — professora e Agile Coach, gerado com Astro (fase 2027, desde 28/12/2026). Documento de design: `docs/superpowers/specs/2026-12-28-site-vic-duarte-astro-design.md`.
 
 ## Stack
 
-- Bootstrap 5.3 + vanilla JS
-- CSS custom com variáveis (`--primary: #092140`, `--accent-1: #BF452A`)
-- Fonte: Inter (Google Fonts)
+- Astro (saída estática) + CSS e JS próprios, sem Bootstrap e sem CDN nas páginas novas
+- Paleta: navy `#092140`, coral `#BF452A`, `#D99789`, `#F2C5BB`, fundo `#F2F2F2`; fonte Bricolage Grotesque hospedada no próprio site
+- Páginas antigas (PROFESSOR-ENADE, Simulador de Sprint, Concursos) continuam em `public/` com Bootstrap/CDN até serem refeitas
 - Hospedagem: Vercel (`vicduarte.site`)
 - Repo: `github.com/Vicduartchy/VicDuarte`
 
@@ -35,30 +35,30 @@ Site estático (HTML/CSS/JS puro) de Victoria Duarte — Agile Coach e KCP.
 ## Arquivos principais
 
 ```
-index.html              # Página inicial
-consultorias.html       # Consultorias
-disciplinas.html        # Disciplinas acadêmicas
-livro.html              # Livro
-download-livro.html     # Página de download (PT-BR e EN)
-palestras.html          # Palestras
-publicacoes.html        # Publicações do LinkedIn
-ferramentas.html        # Ferramentas (QuickFlow)
-professor-enade.html    # PROFESSOR-ENADE: gerador de questões ENADE multi-curso (Engenharia Civil, Arquitetura e Urbanismo, Engenharia de Produção)
-api/generate-professor-enade.js # Função serverless segura de geração por IA
-static/css/style.css    # CSS único do site
-static/css/professor-enade.css # Estilos específicos do PROFESSOR-ENADE
-static/js/main.js       # JS único do site
-static/js/professor-enade.js # Fluxo, renderização e exportação do PROFESSOR-ENADE
-static/images/          # Imagens
+astro.config.mjs               # Configuração do Astro (estático, sem CSS/JS inline)
+src/layouts/Base.astro         # Estrutura comum: cabeçalho, rodapé, scripts
+src/components/                # Header.astro (menu e item ativo) e Footer.astro
+src/pages/                     # Páginas novas: index, experimentacoes/, livro/, contato/, consultorias/, palestras/, publicacoes/, alunos/
+src/data/ferramentas.json      # Ferramentas (textos, imagens, links): uma ferramenta nova = um bloco neste arquivo
+src/data/publicacoes.json      # Os 12 posts do LinkedIn
+src/styles/ · src/scripts/     # CSS e JS do site novo (site.js, forms.js, filtro.js, tools.js)
+public/assets/                 # Logo, fonte, fotos e capturas em WebP (use scripts/otimizar-imagens.mjs)
+public/professor-enade.html · simulador-sprint.html · concursos/ · static/   # Páginas antigas, mantidas como estavam
+api/                           # Funções serverless (Gemini, métricas)
+tests/                         # Playwright: navegação, integridade, comportamento, segurança, PROFESSOR-ENADE
 ```
+
+Formulários: o de download do livro e o de contato enviam para Google Forms (códigos `entry.*` em `src/pages/livro/index.astro` e `src/scripts/forms.js`). O envio só acontece nos endereços do site publicado; em testes e pré-visualizações nada é enviado.
 
 ## Testes
 
 ```bash
-npm test              # roda todos os testes
+npm test              # constrói o site (astro build) e roda todos os testes sobre a pasta dist/
 npm run test:nav      # só navegação e links
 npm run test:html     # só integridade HTML
-npm run test:behavior # só comportamento JS
+npm run test:behavior # só comportamento JS (filtros, lightbox, formulários)
+npx playwright test seguranca   # CSP, scripts inline, links externos, redirecionamentos
+npm run dev           # site local com atualização ao vivo
 npm run test:report   # abre relatório HTML do último run
 ```
 
@@ -111,7 +111,7 @@ Team: `vic-duartes-projects` (`team_8IfJWZ6dAMniwjiT22ARaIxF`)
 
 Prioridade alta do projeto (definida em 28/12/2026). Regras já aplicadas e que devem ser mantidas:
 
-- **Cabeçalhos** em `vercel.json`: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. A CSP enforçada cobre `base-uri`, `object-src`, `frame-ancestors` e `form-action`. A política completa (scripts, estilos, conexões) está em `Content-Security-Policy-Report-Only` e ainda precisa virar enforçada, depois de tirar scripts inline e `onload` inline.
+- **Cabeçalhos** em `vercel.json`: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP. As páginas novas têm CSP completa **enforçada** (`script-src 'self'`, sem `unsafe-inline` em scripts, sem CDN; só `docs.google.com` em `connect-src` e `form-action`). As páginas antigas (`professor-enade`, `simulador-sprint`, `concursos`) mantêm a CSP parcial + Report-Only até serem refeitas. Nunca adicionar script inline, `onclick` ou CDN em página nova: `tests/seguranca.spec.js` falha.
 - **SRI**: todo `<link>`/`<script>` de CDN leva `integrity` + `crossorigin="anonymous"`, com versão fixa. Ao trocar a versão de Bootstrap ou Font Awesome, recalcular o hash (sha384).
 - **Dependências**: `npm audit` zerado em 28/12/2026. Rodar `npm audit` antes de cada release.
 - Nunca colocar segredos no código. A chave web do Firebase é pública por natureza; a restrição por domínio é feita no Google Cloud.

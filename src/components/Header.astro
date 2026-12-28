@@ -1,0 +1,20 @@
+---
+// Cabeçalho único do site. "active" marca o item do menu da página atual.
+const { active = "", home = false } = Astro.props;
+const item = (href, label, key) => ({ href, label, on: active === key });
+const itens = [
+  item(home ? "#inicio" : "/#inicio", "Início", "x1"),
+  item(home ? "#quadro" : "/#quadro", "O quadro", "x2"),
+  item(home ? "#experimentos" : "/experimentacoes/", "Experimentações com IA", "exp"),
+  item(home ? "#livro" : "/livro/", "Livro", "livro"),
+  item("/publicacoes/", "Publicações", "pub"),
+  item("/alunos/", "Alunos", "al"),
+];
+---
+<header class={"site" + (home ? "" : " solid")}><div class="in">
+<a class="lg" href="/"><img class="escuro" src="/assets/vic-duarte-logo-escuro.svg" alt="Vic Duarte"><img class="claro" src="/assets/vic-duarte-logo.svg" alt=""></a>
+<nav>
+  {itens.map((i) => <a href={i.href} class={i.on ? "on" : undefined}>{i.label}</a>)}
+  <a class="cta" href="/contato/">Contato <span>→</span></a>
+</nav>
+<button class="burger" aria-label="Abrir menu">Menu</button></div></header>
