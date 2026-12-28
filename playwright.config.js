@@ -13,9 +13,9 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'npx serve . -p 3000',
+    command: 'npm run build && npx serve dist -p 3000',
     url: 'http://localhost:3000',
     reuseExistingServer: true,
-    timeout: 10000,
+    timeout: 120000,
   },
 });

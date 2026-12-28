@@ -6,3 +6,5 @@ test-artifacts/
 test-results.json
 .local-firebase-web-config.json
 .vercel
+dist/
+.astro/
