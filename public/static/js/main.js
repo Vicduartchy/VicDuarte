@@ -210,13 +210,13 @@
                 
                 // Redirect to download page after a short delay
                 setTimeout(() => {
-                    window.location.href = 'download-livro.html';
+                    window.location.href = '/livro/obrigada/';
                 }, 500);
             }).catch((error) => {
                 console.error('Error:', error);
                 // Even if there's an error, redirect to download page
                 setTimeout(() => {
-                    window.location.href = 'download-livro.html';
+                    window.location.href = '/livro/obrigada/';
                 }, 500);
             });
         });

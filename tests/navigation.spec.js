@@ -1,65 +1,76 @@
 import { test, expect } from '@playwright/test';
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
+import { PAGINAS_NOVAS, PAGINAS_ANTIGAS } from './paginas.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..', 'public');
-
-const PAGES = [
-  'index.html',
-  'consultorias.html',
-  'disciplinas.html',
-  'livro.html',
-  'download-livro.html',
-  'palestras.html',
-  'publicacoes.html',
-  'ferramentas.html',
-  'professor-enade.html',
-];
-
-for (const pageName of PAGES) {
-  test(`${pageName}: abre sem erro de JS`, async ({ page }) => {
-    const errors = [];
-    page.on('pageerror', err => {
-      // Filter out "Unexpected token '<'" errors from failed script loads (e.g., Vercel Analytics 404)
-      if (err.message === "Unexpected token '<'") return;
-      if (err.message.includes('/_vercel/') || err.stack?.includes('/_vercel/')) return;
-      errors.push(err.message);
+for (const url of [...PAGINAS_NOVAS, ...PAGINAS_ANTIGAS]) {
+  test(`${url}: abre sem erro de JS e com título`, async ({ page }) => {
+    const erros = [];
+    page.on('pageerror', (e) => {
+      if (e.message === "Unexpected token '<'") return;
+      if (e.message.includes('/_vercel/') || e.stack?.includes('/_vercel/')) return;
+      erros.push(e.message);
     });
-    await page.goto(`/${pageName}`);
-    expect(errors, `Erros JS em ${pageName}: ${errors.join(', ')}`).toHaveLength(0);
+    await page.goto(url);
+    expect(erros, `Erros JS em ${url}: ${erros.join(', ')}`).toHaveLength(0);
+    expect((await page.title()).trim().length).toBeGreaterThan(0);
   });
+}
 
-  test(`${pageName}: title não está vazio`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    const title = await page.title();
-    expect(title.trim().length, `<title> vazio em ${pageName}`).toBeGreaterThan(0);
-  });
-
-  test(`${pageName}: navbar está visível`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    await expect(page.locator('nav.navbar')).toBeVisible();
-  });
-
-  test(`${pageName}: links do navbar resolvem para arquivos existentes`, async ({ page }) => {
-    await page.goto(`/${pageName}`);
-    const hrefs = await page.locator('nav.navbar a[href]').evaluateAll(
-      els => els.map(el => el.getAttribute('href'))
+for (const url of PAGINAS_NOVAS) {
+  test(`${url}: cabeçalho visível e links internos existem`, async ({ page, request }) => {
+    await page.goto(url);
+    await expect(page.locator('header.site')).toBeVisible();
+    const hrefs = await page.locator('header.site a[href], footer.foot a[href], main a[href]').evaluateAll(
+      (els) => els.map((el) => el.getAttribute('href')),
     );
-    for (const href of hrefs) {
-      if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto')) continue;
-      const cleanPath = href.split('?')[0].split('#')[0];
-      const filePath = path.join(ROOT, cleanPath);
-      expect(fs.existsSync(filePath), `Link do navbar não encontrado: ${href} (em ${pageName})`).toBe(true);
+    const internos = [...new Set(hrefs.filter((h) => h && h.startsWith('/')))];
+    for (const href of internos) {
+      const resp = await request.get(href.split('#')[0]);
+      expect(resp.status(), `Link quebrado: ${href} (em ${url})`).toBeLessThan(400);
     }
   });
 }
 
-test('nenhuma página tem links href="#" sem data-bs-toggle', async ({ page }) => {
-  for (const pageName of PAGES) {
-    await page.goto(`/${pageName}`);
-    const deadLinks = await page.locator('a[href="#"]:not([data-bs-toggle])').count();
-    expect(deadLinks, `${pageName}: ${deadLinks} links mortos sem modal associado`).toBe(0);
+test('nenhuma página nova tem link href="#" morto', async ({ page }) => {
+  for (const url of PAGINAS_NOVAS) {
+    await page.goto(url);
+    expect(await page.locator('a[href="#"]').count(), `${url}: link morto`).toBe(0);
+  }
+});
+
+test('menu: item ativo correto em cada seção', async ({ page }) => {
+  const esperado = {
+    '/experimentacoes/': 'Experimentações com IA',
+    '/experimentacoes/quickflow/': 'Experimentações com IA',
+    '/livro/': 'Livro',
+    '/livro/obrigada/': 'Livro',
+    '/publicacoes/': 'Publicações',
+    '/alunos/': 'Alunos',
+  };
+  for (const [url, item] of Object.entries(esperado)) {
+    await page.goto(url);
+    const ativos = await page.locator('header.site nav a.on').allInnerTexts();
+    expect(ativos, `${url}`).toEqual([item]);
+  }
+  for (const url of ['/contato/', '/consultorias/', '/palestras/']) {
+    await page.goto(url);
+    expect(await page.locator('header.site nav a.on').count(), `${url}: nenhum item deve ficar ativo`).toBe(0);
+  }
+});
+
+test('menu do celular abre e fecha', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/livro/');
+  await page.click('.burger');
+  await expect(page.locator('header.site nav')).toHaveClass(/open/);
+  await page.click('header.site nav a >> nth=0');
+  await expect(page.locator('header.site nav')).not.toHaveClass(/open/);
+});
+
+test('celular: nenhuma página nova tem rolagem horizontal', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const url of PAGINAS_NOVAS) {
+    await page.goto(url);
+    const largura = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(largura[0], `${url}: rolagem horizontal`).toBeLessThanOrEqual(largura[1] + 1);
   }
 });
