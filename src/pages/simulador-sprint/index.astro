@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/simulador.css";
+---
+<Base titulo="Simulador de Sprint · Vic Duarte" descricao="Simulador interativo de ciclo de sprint: percorra product backlog, planning, execução, review e retrospectiva e veja o papel de PO, Agile Master e time de desenvolvimento em cada etapa." active="exp">
+<main id="conteudo">
+<nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / <a href="/experimentacoes/">Experimentações com IA</a> / Simulador de Sprint</nav>
+<section class="ph">
+<div class="mono c">Gestão de projetos · disciplina de TCC</div>
+<h1>Simulador de <em>Sprint</em></h1>
+<p class="lead">Percorra um ciclo completo de sprint, do product backlog à retrospectiva, e veja onde entram o Product Owner, o Agile Master e o time de desenvolvimento em cada etapa.</p>
+</section>
+
+<section id="simulador" class="sim" aria-label="Simulador do ciclo de sprint">
+<div class="filtro-bloco">
+<div id="filtro-papeis" class="filtro-papeis" role="group" aria-label="Filtrar por papel"></div>
+<p id="resumo-papel" class="resumo-papel" aria-live="polite"></p>
+</div>
+
+<div class="layout">
+<div class="anel-box">
+<svg id="anel" viewBox="0 0 480 480" aria-hidden="true" focusable="false"></svg>
+<div id="passos" class="passos" role="group" aria-label="Etapas do ciclo"></div>
+</div>
+
+<div class="painel">
+<span id="pill" class="pill"></span>
+<h2 id="etapa-titulo"></h2>
+<div id="etapa-corpo" class="corpo"></div>
+<div class="nav">
+<button type="button" id="voltar" class="btn-sec">← Voltar</button>
+<button type="button" id="avancar" class="btn">Avançar →</button>
+</div>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+</div>
+</div>
+<p class="credito">Exemplo: redução de turnover na equipe de vendas. Material de apoio da disciplina.</p>
+</section>
+
+<section class="sobre" aria-label="Sobre a ferramenta">
+<div class="pi"><h3>Ciclo completo</h3><p>Backlog, planning, sprint backlog, daily, review e retrospectiva: as etapas de um ciclo ágil, com um exemplo do início ao fim.</p></div>
+<div class="pi"><h3>Papéis claros</h3><p>Filtre por Product Owner, Agile Master ou time de desenvolvimento e veja quem conduz e quem apoia em cada etapa.</p></div>
+<div class="pi"><h3>Material didático</h3><p>Pensado para ensinar gestão ágil: cada etapa traz um exemplo prático de um item de backlog sendo conduzido.</p></div>
+</section>
+
+<section class="pi rc privado"><h3>100% no navegador</h3><p>O simulador roda inteiramente no seu navegador. Sem login, sem coleta de dados e sem custo.</p></section>
+</main>
+<script>import "../../scripts/simulador.js";</script>
+</Base>

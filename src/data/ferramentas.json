@@ -79,7 +79,7 @@
   "nome": "Simulador de Sprint",
   "tipo": "open",
   "sel": "Aberta · gratuita",
-  "url": "https://vic-duarte-site.vercel.app/simulador-sprint.html",
+  "url": "https://vic-duarte-site.vercel.app/simulador-sprint/",
   "cta": "Abrir o simulador",
   "lead": "Percorra um ciclo completo de sprint, do product backlog à retrospectiva, e veja onde entram o Product Owner, o Agile Master e o time de desenvolvimento.",
   "curto": "Um ciclo de sprint interativo, etapa por etapa, com os papéis de cada pessoa.",
