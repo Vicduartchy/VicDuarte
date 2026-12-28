@@ -6,7 +6,7 @@
   "sel": "Aberta · gratuita",
   "url": "/quickflow/",
   "cta": "Abrir o QuickFlow",
-  "lead": "Suba a planilha do Azure DevOps, Jira ou Trello e veja o fluxo do seu time em um painel, com leitura automática do que fazer. Tudo roda no navegador.",
+  "lead": "Suba a planilha de qualquer ferramenta (Azure DevOps, Jira, Trello ou a sua própria) e veja o fluxo do seu time em um painel, com leitura automática do que fazer. Tudo roda no navegador.",
   "curto": "Painel de métricas de fluxo a partir de uma planilha. Os dados não saem do seu navegador.",
   "fatos": [
    {
@@ -43,7 +43,7 @@
   "shots": [
    {
     "p": "quickflow/04-painel",
-    "c": "O painel completo, com os indicadores e os insights."
+    "c": "O painel completo, com os indicadores, os insights e os filtros."
    },
    {
     "p": "quickflow/05-graficos-1",
@@ -59,15 +59,15 @@
    },
    {
     "p": "quickflow/01-envio",
-    "c": "Para começar (1 de 3): enviar a planilha em CSV ou XLSX."
+    "c": "Para começar (1 de 3): enviar a planilha em CSV ou XLSX, baixar a planilha modelo ou testar com dados de exemplo."
    },
    {
     "p": "quickflow/02-mapeamento",
-    "c": "Para começar (2 de 3): o QuickFlow reconhece as colunas sozinho. Você só confirma."
+    "c": "Para começar (2 de 3): o QuickFlow reconhece as colunas sozinho e mostra exemplos de cada uma. Você só confirma."
    },
    {
     "p": "quickflow/03-politica",
-    "c": "Para começar (3 de 3): definir o que é backlog, em andamento e concluído."
+    "c": "Para começar (3 de 3): os status já vêm sugeridos como backlog, em andamento e concluído. Você ajusta o que precisar."
    }
   ],
   "nota": "As capturas usam uma planilha de exemplo com dados inventados.",
