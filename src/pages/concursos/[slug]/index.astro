@@ -1,0 +1,47 @@
+---
+import { readFileSync } from "node:fs";
+import Base from "../../../layouts/Base.astro";
+import "../../../styles/concursos.css";
+import concursos from "../../../data/concursos.json";
+export function getStaticPaths() {
+  return concursos.map((c) => ({ params: { slug: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const leis = JSON.parse(readFileSync("public/concursos/data/leis.json", "utf-8")).leis.filter((l) => l.concursos.includes(c.id));
+---
+<Base titulo={`${c.nome} · Banco de questões · Vic Duarte`} descricao={c.descricao} active="exp">
+<main id="conteudo" data-concurso={c.id}>
+<nav class="crumb" aria-label="Você está em"><a href="/">Início</a> / <a href="/concursos/">Concursos</a> / {c.nome}</nav>
+<section class="ph"><div class="mono c">Concursos Ceará 2026</div><h1>{c.nome}</h1><p class="lead">{c.orgao}</p></section>
+
+<div class="duas">
+<div class="principal">
+<div class="abas" role="tablist" aria-label="Seções">
+<button role="tab" id="tab-praticar" aria-controls="praticar" aria-selected="true" type="button">Praticar questões</button>
+<button role="tab" id="tab-resumos" aria-controls="resumos" aria-selected="false" type="button">Resumos</button>
+<button role="tab" id="tab-leis" aria-controls="leis" aria-selected="false" type="button">Leis do edital</button>
+</div>
+<section id="praticar" role="tabpanel" aria-labelledby="tab-praticar">
+<div id="filtro-materias" class="filtros" role="group" aria-label="Filtrar por matéria"></div>
+<div id="quiz-root" class="quiz-area"><p class="muted">Carregando questões…</p></div>
+</section>
+<section id="resumos" role="tabpanel" aria-labelledby="tab-resumos" hidden><div id="resumos-root"></div></section>
+<section id="leis" role="tabpanel" aria-labelledby="tab-leis" hidden>
+<p class="leis-placar" id={`leis-placar-${c.id}`}>0/{leis.length} leis lidas · 0 pts acumulados</p>
+<div id="leis-root" class="leis-lista"></div>
+</section>
+</div>
+
+<aside class="lateral" aria-label="Seu progresso">
+<div class="pi nv sessao"><h2 class="mono">Sessão atual</h2><div class="duplo"><div><b id="acertos">0</b><span>acertos</span></div><div><b id="respondidas">0</b><span>respondidas</span></div></div></div>
+<div class="pi nivel"><div class="linha"><span>Nível</span><b id="nivel">Calouro</b></div><div class="linha"><span>Pontos</span><b id="pontos">0</b></div><div class="linha"><span>Sequência</span><b id="streak">0</b></div></div>
+<div class="pi"><h2 class="mono">Progresso por matéria</h2><div id="progresso-materias"></div></div>
+<div class="pi"><h2 class="mono">Conquistas</h2><div id="conquistas" class="selos"></div></div>
+</aside>
+</div>
+
+<dialog id="fim" class="fd" aria-labelledby="fim-t"><div class="in"><div class="hd"><h2 id="fim-t">Resultado da sessão</h2><button type="button" id="fim-fechar" aria-label="Fechar">Fechar ✕</button></div><div class="bd" id="fim-corpo"></div><div class="rodape"><button class="btn nv" type="button" id="fim-recomecar">Recomeçar</button></div></div></dialog>
+</main>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script>import "../../../scripts/concursos.js";</script>
+</Base>

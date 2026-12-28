@@ -12,9 +12,13 @@ export const PAGINAS_NOVAS = [
   '/palestras/',
   '/publicacoes/',
   '/alunos/',
+  '/concursos/',
+  '/concursos/alece/',
+  '/concursos/tjce/',
+  '/concursos/sefaz/',
 ];
 
 // Páginas antigas que continuam como estavam no primeiro lançamento.
-export const PAGINAS_ANTIGAS = ['/professor-enade.html', '/simulador-sprint.html', '/concursos/'];
+export const PAGINAS_ANTIGAS = ['/professor-enade.html', '/simulador-sprint.html'];
 
 export const FERRAMENTAS = ferramentas;

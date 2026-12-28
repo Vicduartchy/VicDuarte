@@ -43,6 +43,8 @@ a.pi:hover,.pi:hover{transform:translateY(-5px) rotate(-.7deg)}
 .btn{transition:transform .25s,background .25s}.btn:hover{transform:translateY(-3px)}
 @media(max-width:900px){
  header.site .in{padding:14px 20px}
+ /* backdrop-filter faria o cabeçalho virar o bloco de referência do menu fixo e encolheria o menu de tela cheia */
+ header.site.solid,header.site.scrolled{backdrop-filter:none;background:rgba(242,242,242,.97)}
  header.site .burger{display:block}
  header.site nav{position:fixed;inset:0;background:var(--navy);color:#fff;flex-direction:column;justify-content:center;gap:26px;font-size:26px;font-weight:700;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
  header.site nav.open{transform:none}

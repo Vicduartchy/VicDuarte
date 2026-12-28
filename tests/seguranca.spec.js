@@ -18,10 +18,10 @@ test('a CSP das páginas novas não permite script inline nem CDN', () => {
 
 test('a regra da CSP rígida não cobre as páginas antigas', () => {
   const re = new RegExp('^' + cspRegra.source.replace(/\(\.\*\)$/, '.*') + '$');
-  for (const antiga of ['/professor-enade.html', '/simulador-sprint.html', '/concursos/', '/api/admin-metrics']) {
+  for (const antiga of ['/professor-enade.html', '/simulador-sprint.html', '/api/admin-metrics']) {
     expect(re.test(antiga), `${antiga} não deve receber a CSP rígida`).toBe(false);
   }
-  for (const nova of ['/', '/livro/', '/experimentacoes/quickflow/']) {
+  for (const nova of ['/', '/livro/', '/experimentacoes/quickflow/', '/concursos/', '/concursos/alece/']) {
     expect(re.test(nova), `${nova} deve receber a CSP rígida`).toBe(true);
   }
 });
@@ -71,7 +71,7 @@ test('vercel.json: cabeçalhos de segurança presentes e redirecionamentos das p
     expect(chaves).toContain(k);
   }
   const origens = vercel.redirects.map((r) => r.source);
-  for (const o of ['/livro.html', '/consultorias.html', '/palestras.html', '/publicacoes.html', '/disciplinas.html', '/ferramentas.html', '/download-livro.html', '/index.html']) {
+  for (const o of ['/livro.html', '/consultorias.html', '/palestras.html', '/publicacoes.html', '/disciplinas.html', '/ferramentas.html', '/download-livro.html', '/index.html', '/concursos/index.html']) {
     expect(origens).toContain(o);
   }
 });

@@ -37,7 +37,7 @@
       ]
     },
     {
-      "source": "/((?!professor-enade|simulador-sprint|concursos|api/|static/).*)",
+      "source": "/((?!professor-enade|simulador-sprint|api/|static/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/(professor-enade.*|simulador-sprint.*|concursos.*)",
+      "source": "/(professor-enade.*|simulador-sprint.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -69,6 +69,8 @@
     }
   ],
   "redirects": [
+    { "source": "/concursos/index.html", "destination": "/concursos/", "permanent": true },
+    { "source": "/concursos/:id(alece|tjce|sefaz)/index.html", "destination": "/concursos/:id/", "permanent": true },
     {
       "source": "/index.html",
       "destination": "/",
