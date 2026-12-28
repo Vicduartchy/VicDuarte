@@ -70,6 +70,7 @@
   ],
   "rewrites": [
     {"source": "/quickflow", "destination": "https://vicduartchy.github.io/quickflow/"},
+    {"source": "/quickflow/", "destination": "https://vicduartchy.github.io/quickflow/"},
     {"source": "/quickflow/:path*", "destination": "https://vicduartchy.github.io/quickflow/:path*"}
   ],
   "redirects": [
