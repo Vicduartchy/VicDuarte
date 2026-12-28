@@ -68,6 +68,11 @@
       ]
     }
   ],
+  "rewrites": [
+    {"source": "/quickflow", "destination": "https://vicduartchy.github.io/quickflow/"},
+    {"source": "/quickflow/", "destination": "https://vicduartchy.github.io/quickflow/"},
+    {"source": "/quickflow/:path*", "destination": "https://vicduartchy.github.io/quickflow/:path*"}
+  ],
   "redirects": [
     {"source": "/(.*)", "has": [{"type": "host", "value": "vic-duarte-site.vercel.app"}], "destination": "https://vicduarte.com.br/$1", "permanent": false},
     {"source": "/simulador-sprint.html", "destination": "/simulador-sprint/", "permanent": true},

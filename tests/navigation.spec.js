@@ -22,7 +22,8 @@ for (const url of PAGINAS_NOVAS) {
     const hrefs = await page.locator('header.site a[href], footer.foot a[href], main a[href]').evaluateAll(
       (els) => els.map((el) => el.getAttribute('href')),
     );
-    const internos = [...new Set(hrefs.filter((h) => h && h.startsWith('/')))];
+    // /quickflow/ é servido por rewrite da Vercel (vercel.json), que o servidor local de teste não tem
+    const internos = [...new Set(hrefs.filter((h) => h && h.startsWith('/') && !h.startsWith('/quickflow')))];
     for (const href of internos) {
       const resp = await request.get(href.split('#')[0]);
       expect(resp.status(), `Link quebrado: ${href} (em ${url})`).toBeLessThan(400);

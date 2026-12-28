@@ -4,7 +4,7 @@
   "nome": "QuickFlow",
   "tipo": "open",
   "sel": "Aberta · gratuita",
-  "url": "https://vicduartchy.github.io/quickflow/",
+  "url": "/quickflow/",
   "cta": "Abrir o QuickFlow",
   "lead": "Suba a planilha do Azure DevOps, Jira ou Trello e veja o fluxo do seu time em um painel, com leitura automática do que fazer. Tudo roda no navegador.",
   "curto": "Painel de métricas de fluxo a partir de uma planilha. Os dados não saem do seu navegador.",
