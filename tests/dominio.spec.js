@@ -22,3 +22,10 @@ test('links das ferramentas apontam para o domínio novo', () => {
   expect(f).not.toContain('vic-duarte-site.vercel.app');
   expect(f).toContain(`https://${DOMINIO}/`);
 });
+
+test('QuickFlow é servido como subpágina por rewrite (vercel.json)', () => {
+  const cfg = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  const destinos = cfg.rewrites.map((r) => `${r.source} -> ${r.destination}`);
+  expect(destinos).toContain('/quickflow/ -> https://vicduartchy.github.io/quickflow/');
+  expect(destinos).toContain('/quickflow/:path* -> https://vicduartchy.github.io/quickflow/:path*');
+});
