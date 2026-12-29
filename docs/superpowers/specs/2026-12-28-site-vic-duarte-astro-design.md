@@ -32,7 +32,7 @@ Antiobjetivos (seria falha mesmo que "funcionasse")
 - Repositório `Vicduartchy/VicDuarte`, hospedagem Vercel. Fluxo obrigatório: branch, pull request, testes Playwright (`Testes (Playwright)`), e só então merge, com a permissão da Vic a cada merge.
 - Ao renomear arquivos, atualizar o `vercel.json`.
 - Nunca gravar token, senha ou chave no código ou na memória. A chave web do Firebase é pública por natureza, mas deve ser restrita por domínio pela Vic.
-- Domínios vicduarte.site e vicduarte.com estão expirados. O site responde em vic-duarte-site.vercel.app até a Vic recomprar.
+- Os domínios antigos expiraram. O site respondia em vic-duarte-site.vercel.app até a Vic recomprar.
 - Ferramentas mantêm a restrição original (login Unichristus, código de sessão etc.). Links só para ferramentas abertas criadas por ela; itens institucionais, o hub da Hapvida e o app de treino entram apenas como descrição.
 
 ## 4. Abordagens consideradas

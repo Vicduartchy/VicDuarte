@@ -17,7 +17,7 @@
 | Domínio permitido | `@unichristus.edu.br` |
 | Escopo do gate | Hero/seção de conformidade **públicos**; só o "Estúdio de elaboração" (formulário + geração) exige login |
 | E-mail verificado | **Obrigatório** — checagem de domínio sozinha não prova posse do e-mail; `sendEmailVerification` + bloqueio até `emailVerified === true` |
-| Domínios autorizados no Firebase Auth | Só `localhost` (padrão) + `vicduarte.site`. **Sem** previews da Vercel (não dá pra autorizar wildcard `*.vercel.app`) — login é testado localmente durante o dev e validado de fato em produção após merge |
+| Domínios autorizados no Firebase Auth | Só `localhost` (padrão) + `vicduarte.com.br`. **Sem** previews da Vercel (não dá pra autorizar wildcard `*.vercel.app`) — login é testado localmente durante o dev e validado de fato em produção após merge |
 | Rate limit | Troca de por-IP para **por-UID** (mesma janela: 6 req/10min). Remove o limite por IP — deixou de agregar valor real já que toda requisição chega autenticada antes do rate limit. Ressalva registrada: o `Map` continua em memória, então é proteção *best-effort* que reseta a cada cold start — aceitável para o caso de uso (professores autenticados, não público anônimo) |
 | Logout | Incluído — barra de usuário acima do Estúdio com e-mail logado + botão "Sair" |
 | Persistência de sessão | Padrão do Firebase (`browserLocalPersistence`) — sobrevive a fechar/reabrir o navegador, mesmo comportamento do app React |
@@ -90,7 +90,7 @@ Ordem no handler, a partir do topo (antes do que já existe):
 1. `firebase projects:create` (CLI, já logada como `victoriaduarte.s@gmail.com`) → confirmar plano Spark, zero cartão.
 2. Registrar Web App no projeto (`firebase apps:create WEB`) → gera a config pra hardcodar no `professor-enade-auth.js`.
 3. **Manual no Console** (não coberto pela CLI): habilitar provider **E-mail/senha** em Authentication → Sign-in method.
-4. **Manual no Console**: Authentication → Settings → Authorized domains → adicionar `vicduarte.site` (remove nada, só adiciona).
+4. **Manual no Console**: Authentication → Settings → Authorized domains → adicionar `vicduarte.com.br` (remove nada, só adiciona).
 5. Gerar service account (Project Settings → Service Accounts → Generate new private key), converter o JSON pra base64, salvar como `FIREBASE_SERVICE_ACCOUNT` na Vercel (produção — e preview, se a função precisar rodar em preview deployments; login em si não funciona em preview por causa do domínio, mas a função da API pode ser exercitada com um token gerado localmente).
 
 ---

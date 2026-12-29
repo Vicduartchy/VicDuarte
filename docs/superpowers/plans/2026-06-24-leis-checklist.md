@@ -1031,4 +1031,4 @@ Expected: pre-push hook roda `npm run test:nav`, 33 passed, push liberado. Deplo
 
 - [ ] **Step 4: Confirmar em produção**
 
-Acessar `vicduarte.site/concursos` e verificar que a seção de leis carrega e o checklist funciona.
+Acessar `vicduarte.com.br/concursos` e verificar que a seção de leis carrega e o checklist funciona.
