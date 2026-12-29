@@ -86,3 +86,54 @@ test.describe('computador de 1280 px', () => {
     expect(Math.round(box.width)).toBe(520);
   });
 });
+
+// ---- Checagem de entendimento (Task 2) ----
+const opcao = (page, texto) => page.locator('.checagem .opcao').filter({ hasText: new RegExp(`^${texto}$`) });
+
+test('cada etapa tem uma checagem com 3 opções', async ({ page }) => {
+  await page.goto(URL);
+  for (let i = 0; i < 6; i++) {
+    await page.locator(`#passos .passo[data-i="${i}"]`).click();
+    await expect(page.locator('.checagem .pergunta'), `pergunta da etapa ${i + 1}`).not.toBeEmpty();
+    await expect(page.locator('.checagem .opcao'), `opções da etapa ${i + 1}`).toHaveCount(3);
+  }
+});
+
+test('resposta certa destaca e explica', async ({ page }) => {
+  await page.goto(URL);
+  await expect(page.locator('.checagem .devolutiva')).toBeHidden();
+  await opcao(page, 'Product Owner').click();
+  await expect(opcao(page, 'Product Owner')).toHaveClass(/certa/);
+  await expect(page.locator('.checagem .opcao.errada')).toHaveCount(0);
+  const dev = page.locator('.checagem .devolutiva');
+  await expect(dev).toBeVisible();
+  await expect(dev).not.toBeEmpty();
+});
+
+test('resposta errada explica, mostra a certa e não trava o avanço', async ({ page }) => {
+  await page.goto(URL);
+  await opcao(page, 'Time de desenvolvimento').click();
+  await expect(opcao(page, 'Time de desenvolvimento')).toHaveClass(/errada/);
+  await expect(opcao(page, 'Product Owner')).toHaveClass(/certa/);
+  await expect(page.locator('.checagem .devolutiva')).toBeVisible();
+  await expect(page.locator('#avancar')).toBeEnabled();
+  await page.locator('#avancar').click();
+  await expect(page.locator('#indicador')).toHaveText('Etapa 2 de 6 · Sprint planning');
+});
+
+test('resposta é mantida ao voltar para a etapa', async ({ page }) => {
+  await page.goto(URL);
+  await opcao(page, 'Agile Master').click();
+  await page.locator('#avancar').click();
+  await page.locator('#voltar').click();
+  await expect(opcao(page, 'Agile Master')).toHaveClass(/errada/);
+  await expect(opcao(page, 'Product Owner')).toHaveClass(/certa/);
+  await expect(page.locator('.checagem .devolutiva')).toBeVisible();
+});
+
+test('setas do teclado não trocam de etapa com o foco numa opção', async ({ page }) => {
+  await page.goto(URL);
+  await page.locator('.checagem .opcao').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#indicador')).toHaveText('Etapa 1 de 6 · Product backlog');
+});

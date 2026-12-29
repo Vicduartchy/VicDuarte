@@ -56,6 +56,18 @@ button:disabled{opacity:.35;cursor:default}
 .dia-card{background:var(--fundo);padding:16px 18px}
 .destaque{background:var(--fundo);border-left:4px solid var(--navy);padding:14px 16px;font-size:15px;margin-top:14px}
 
+.intro{margin:0 0 14px}
+.checagem{margin-top:22px;padding-top:18px;border-top:1px solid var(--fundo)}
+.pergunta{font-weight:700;font-size:17px;margin:0 0 12px}
+.opcao{display:block;width:100%;min-height:44px;text-align:left;padding:10px 14px;margin:0 0 8px;border:1.5px solid rgba(9,33,64,.25);background:#fff;font-weight:600;font-size:15px;line-height:1.4}
+.opcao:hover{border-color:var(--navy)}
+.opcao.certa{background:var(--navy);border-color:var(--navy);color:#fff}
+.opcao.errada{background:var(--rc);border-color:var(--coral);color:#7a3a20}
+.opcao.certa::before{content:"✓ "}.opcao.errada::before{content:"✕ "}
+.devolutiva{background:var(--fundo);border-left:4px solid var(--navy);padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.55}
+.devolutiva[hidden]{display:none}
+.devolutiva p{margin:8px 0 0}
+
 .papeis{margin-top:22px;padding-top:18px;border-top:1px solid var(--fundo)}
 .papeis-t{color:#6B7280;margin-bottom:10px}
 .papel{display:flex;gap:12px;padding:10px 8px}

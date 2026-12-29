@@ -2,156 +2,14 @@
 // O HTML é montado com textContent (sem innerHTML), então o conteúdo abaixo nunca vira código.
 
 import { el, svg, icone } from "./simulador/dom.js";
-
-const PAPEIS = {
-  po: { nome: "Product Owner", cor: "#D99789", resumo: "Dono do backlog: decide o quê e o porquê, não o como." },
-  am: { nome: "Agile Master", cor: "#BF452A", resumo: "Facilita o processo e remove bloqueios, sem mandar no conteúdo." },
-  dev: { nome: "Time de desenvolvimento", cor: "#092140", resumo: "Time multidisciplinar que estima, executa e entrega o incremento." },
-};
-const NIVEL = { lead: "Conduz", support: "Apoia", none: "Não participa" };
-
-const prioridade = { alta: "Alta", media: "Média", baixa: "Baixa" };
-const p = (t) => el("p", { text: t });
-const muted = (t) => el("p", { class: "muted", text: t });
-const tag = (n) => el("span", { class: `prio ${n}`, text: prioridade[n] });
-
-const ETAPAS = [
-  {
-    tipo: "artefato", cor: "#D99789", curto: "Product backlog", icone: "backlog", titulo: "Product backlog",
-    corpo() {
-      const itens = [
-        ["alta", "Reduzir turnover na equipe de vendas", true],
-        ["alta", "Estruturar plano de carreira comercial"],
-        ["media", "Aplicar pesquisa de clima organizacional"],
-        ["media", "Criar trilha de onboarding para vendas"],
-        ["media", "Revisar processo de avaliação de desempenho"],
-        ["baixa", "Programa de reconhecimento entre pares"],
-        ["baixa", "Mapear representatividade por cargo"],
-      ];
-      return [
-        p("Toda demanda de gestão de pessoas entra aqui primeiro. Nada é urgente ao mesmo tempo: é o time que prioriza."),
-        el("ul", { class: "backlog" }, itens.map(([pr, nome, sel]) =>
-          el("li", { class: sel ? "sel" : "" }, tag(pr), el("span", { class: "nome", text: nome }), sel ? el("span", { class: "flag", text: "Este ciclo" }) : null))),
-        muted("O item do topo é o que a liderança e o time concordam ser mais urgente agora. É ele que segue para a próxima etapa."),
-      ];
-    },
-    papeis: [
-      ["po", "lead", "Escreve, prioriza e reordena os itens. É quem decide o que vale mais a pena agora."],
-      ["am", "support", "Facilita a conversa de priorização, sem interferir no conteúdo."],
-      ["dev", "support", "Sugere itens técnicos e ajuda a estimar o impacto de cada um."],
-    ],
-  },
-  {
-    tipo: "cerimonia", cor: "#092140", curto: "Sprint planning", icone: "planning", titulo: "Sprint planning",
-    corpo() {
-      return [
-        p("O time olha o backlog priorizado e decide o que cabe nas próximas 2 semanas."),
-        el("div", { class: "fluxo" },
-          el("div", { class: "mini" }, el("span", { class: "mini-t", text: "Backlog priorizado" }),
-            el("div", { class: "linha pega" }, tag("alta"), "Reduzir turnover na equipe de vendas"),
-            el("div", { class: "linha apaga" }, tag("alta"), "Plano de carreira comercial"),
-            el("div", { class: "linha apaga" }, tag("media"), "Pesquisa de clima")),
-          el("div", { class: "seta", "aria-hidden": "true", text: "→" }),
-          el("div", { class: "mini sprint" }, el("span", { class: "mini-t", text: "Entra nesta sprint" }),
-            el("div", { class: "pega-t", text: "Reduzir turnover na equipe de vendas" }))),
-        el("p", {}, el("strong", { text: "Meta da sprint: " }), "mapear as causas do turnover entrevistando os últimos 10 colaboradores desligados."),
-        muted("O resto do backlog continua esperando. Só entra o que cabe, com foco."),
-      ];
-    },
-    papeis: [
-      ["po", "lead", "Explica a meta e por que aquele item é o mais prioritário agora."],
-      ["dev", "lead", "Decide o que cabe na sprint, com base na capacidade real do time."],
-      ["am", "support", "Facilita a reunião e mantém o tempo combinado: a conversa não pode virar o dia todo."],
-    ],
-  },
-  {
-    tipo: "artefato", cor: "#D99789", curto: "Sprint backlog", icone: "sprintBacklog", titulo: "Sprint backlog",
-    corpo() {
-      const tarefas = [["Criar roteiro de entrevista", "2h"], ["Agendar 10 entrevistas", "3h"], ["Realizar entrevistas", "8h"], ["Consolidar respostas em planilha", "4h"]];
-      return [
-        p("A meta vira tarefas do tamanho de um dia de trabalho. Toque para marcar o que já foi feito."),
-        el("ul", { class: "tarefas" }, tarefas.map(([nome, h]) => {
-          const b = el("button", { type: "button", class: "tarefa", "aria-pressed": "false" },
-            el("span", { class: "caixa", "aria-hidden": "true", text: "✓" }), el("span", { class: "nome", text: nome }), el("span", { class: "horas", text: h }));
-          b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"));
-          return el("li", {}, b);
-        })),
-      ];
-    },
-    papeis: [
-      ["dev", "lead", "Quebra a meta em tarefas do tamanho de um dia e estima o esforço de cada uma."],
-      ["am", "support", "Ajuda a destravar dependências que aparecem no detalhamento."],
-      ["po", "support", "Fica disponível para esclarecer dúvidas de prioridade, sem definir o como."],
-    ],
-  },
-  {
-    tipo: "execucao", cor: "#BF452A", curto: "Daily", icone: "daily", titulo: "Daily ao longo da sprint",
-    corpo(estado) {
-      const dias = [
-        ["Dia 2", "Roteiro pronto, hoje começo a agendar as entrevistas."],
-        ["Dia 5", "3 entrevistas remarcaram. Vou realocar o horário amanhã."],
-        ["Dia 8", "Travado: preciso da agenda do RH para fechar as 2 últimas entrevistas."],
-      ];
-      const card = el("div", { class: "dia-card", id: "dia-card", role: "tabpanel", text: dias[estado.dia][1] });
-      const abas = el("div", { class: "dia-abas", role: "tablist", "aria-label": "Dia da sprint" }, dias.map(([d], i) => {
-        const b = el("button", { type: "button", role: "tab", class: "dia", "aria-selected": String(i === estado.dia), text: d });
-        b.addEventListener("click", () => {
-          estado.dia = i;
-          abas.querySelectorAll(".dia").forEach((x, j) => x.setAttribute("aria-selected", String(i === j)));
-          card.textContent = dias[i][1];
-        });
-        return b;
-      }));
-      return [p("15 minutos por dia. Não é relatório de status: é destravar o que está impedindo o time de entregar."), abas, card];
-    },
-    papeis: [
-      ["dev", "lead", "Sincroniza o progresso do dia e expõe qualquer bloqueio para o grupo."],
-      ["am", "support", "Facilita e vai atrás de remover o impedimento levantado."],
-      ["po", "none", "Normalmente não participa: a daily é do time de desenvolvimento."],
-    ],
-  },
-  {
-    tipo: "cerimonia", cor: "#092140", curto: "Sprint review", icone: "review", titulo: "Sprint review",
-    corpo() {
-      return [
-        p("O time mostra o que foi entregue, não uma lista de tarefas e sim um resultado real, para quem vai usar."),
-        el("p", {}, el("strong", { text: "Apresentado à liderança: " }), "8 de 10 entrevistas concluídas. Principais causas identificadas: falta de plano de carreira, remuneração abaixo do mercado e gestor pouco presente."),
-        el("div", { class: "destaque", text: "Feedback do stakeholder: aprofundar a causa “gestor pouco presente” na próxima sprint." }),
-      ];
-    },
-    papeis: [
-      ["po", "lead", "Valida a entrega com os stakeholders e recolhe o feedback que vira novo item."],
-      ["dev", "lead", "Demonstra o que foi construído: dados, protótipo, o que for o incremento."],
-      ["am", "support", "Facilita a apresentação e o tempo de discussão."],
-    ],
-  },
-  {
-    tipo: "cerimonia", cor: "#092140", curto: "Retrospectiva", icone: "retro", titulo: "Retrospectiva",
-    corpo() {
-      const l = (r, t) => el("p", {}, el("span", { class: "muted", text: r + " " }), t);
-      return [
-        l("Funcionou bem:", "entrevistas presenciais geraram respostas mais ricas do que um formulário teria."),
-        l("Atrapalhou:", "a agenda do RH atrasou 2 entrevistas e quase estourou o prazo."),
-        l("Ação para o próximo ciclo:", "alinhar a agenda com o RH antes de a sprint começar."),
-        el("div", { class: "destaque", text: "O ciclo fecha aqui, e o que sobrou (ou surgiu) volta para o product backlog, repriorizado para a próxima sprint." }),
-      ];
-    },
-    papeis: [
-      ["am", "lead", "Conduz a dinâmica e garante que todo mundo fale com segurança."],
-      ["dev", "lead", "Traz o que funcionou e o que travou no dia a dia da sprint."],
-      ["po", "support", "Participa como parte do time: ouve tanto quanto fala."],
-    ],
-  },
-];
-
-const ROTULO = { artefato: "Artefato", cerimonia: "Cerimônia", execucao: "Execução" };
+import { PAPEIS, NIVEL, ROTULO, ETAPAS } from "./simulador/roteiro.js";
+import { montarChecagem } from "./simulador/checagem.js";
 
 function iniciar() {
   const raiz = document.getElementById("simulador");
   if (!raiz) return;
   const n = ETAPAS.length;
-  // `dia` é do corpo() antigo do Daily e sai na Task 2.
-  const estado = { atual: 0, escolhas: {}, checagens: {}, dia: 0 };
+  const estado = { atual: 0, escolhas: {}, checagens: {} };
 
   const indicador = document.getElementById("indicador");
   const passos = document.getElementById("passos");
@@ -212,7 +70,7 @@ function iniciar() {
     pill.className = `pill ${e.tipo}`;
     pill.textContent = ROTULO[e.tipo];
     titulo.textContent = e.titulo;
-    corpo.replaceChildren(...e.corpo(estado), papeisHtml(e));
+    corpo.replaceChildren(el("p", { class: "intro", text: e.intro }), montarChecagem(e, estado, () => {}), papeisHtml(e));
     fatias.forEach((f, i) => {
       const ativa = i === estado.atual;
       f.classList.toggle("ativa", ativa);
@@ -233,7 +91,7 @@ function iniciar() {
 
   const painel = document.querySelector(".painel");
   function ir(i) {
-    estado.atual = i; estado.dia = 0; desenhar();
+    estado.atual = i; desenhar();
     // No celular o painel fica abaixo dos marcadores: leva a tela até o início dele.
     if (window.innerWidth < 960) {
       const topo = painel.getBoundingClientRect().top;
@@ -247,7 +105,7 @@ function iniciar() {
   prev.addEventListener("click", () => { if (estado.atual > 0) ir(estado.atual - 1); });
   next.addEventListener("click", () => ir(estado.atual < n - 1 ? estado.atual + 1 : 0));
   document.addEventListener("keydown", (ev) => {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.("[role=tablist]")) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.("[role=tablist], .acao, .checagem")) return;
     if (ev.key === "ArrowRight") next.click();
     if (ev.key === "ArrowLeft") prev.click();
   });

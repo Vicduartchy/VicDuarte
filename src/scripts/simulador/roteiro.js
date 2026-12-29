@@ -1,0 +1,126 @@
+// Roteiro do simulador: todo o texto e os dados ficam aqui, separados do desenho.
+// Base: Guia do Scrum 2020 (scrumguides.org). O exemplo (turnover em vendas) é ilustrativo.
+
+export const PAPEIS = {
+  po: { nome: "Product Owner", cor: "#D99789" },
+  am: { nome: "Agile Master", cor: "#BF452A" },
+  dev: { nome: "Time de desenvolvimento", cor: "#092140" },
+};
+
+export const NIVEL = { lead: "Conduz", support: "Apoia", none: "Não participa" };
+
+export const ROTULO = { artefato: "Artefato", cerimonia: "Cerimônia", execucao: "Execução" };
+
+// Termos do Guia do Scrum 2020 para cada papel usado na tela.
+export const EQUIVALENCIAS = [
+  ["Product Owner", "Product Owner"],
+  ["Agile Master", "Scrum Master"],
+  ["Time de desenvolvimento", "Developers"],
+];
+
+const opc = (texto, certa, porque) => ({ texto, certa, porque });
+
+export const ETAPAS = [
+  {
+    chave: "backlog", tipo: "artefato", cor: "#D99789", curto: "Product backlog", icone: "backlog", titulo: "Product backlog",
+    intro: "Toda demanda entra aqui primeiro. O Product Backlog é uma lista ordenada do que o produto precisa, e quem cuida dessa ordem é o Product Owner.",
+    papeis: [
+      ["po", "lead", "Escreve, prioriza e reordena os itens. É quem decide o que vale mais a pena agora."],
+      ["am", "support", "Ajuda o Product Owner com técnicas de gestão do backlog, sem interferir no conteúdo."],
+      ["dev", "support", "Sugere itens técnicos e dimensiona o esforço de cada um."],
+    ],
+    checagem: {
+      pergunta: "Quem decide a ordem do Product Backlog?",
+      opcoes: [
+        opc("Time de desenvolvimento", false, "Os Developers dimensionam os itens, mas a ordem é responsabilidade do Product Owner."),
+        opc("Product Owner", true, "O Product Owner responde por ordenar os itens do Product Backlog. Ele pode delegar o trabalho, mas continua responsável."),
+        opc("Agile Master", false, "O Agile Master (Scrum Master, no Guia) ajuda o Product Owner com técnicas de gestão do backlog, mas não decide a ordem."),
+      ],
+    },
+  },
+  {
+    chave: "planning", tipo: "cerimonia", cor: "#092140", curto: "Sprint planning", icone: "planning", titulo: "Sprint planning",
+    intro: "O time define por que a sprint vale a pena, escolhe o que cabe nas próximas 2 semanas e planeja como fazer o trabalho.",
+    papeis: [
+      ["po", "lead", "Explica a meta e por que aquele item é o mais prioritário agora."],
+      ["dev", "lead", "Decide o que cabe na sprint, com base na capacidade real do time."],
+      ["am", "support", "Facilita a reunião e mantém o tempo combinado: a conversa não pode virar o dia todo."],
+    ],
+    checagem: {
+      pergunta: "Quem decide quantos itens cabem na sprint?",
+      opcoes: [
+        opc("Time de desenvolvimento", true, "Os Developers selecionam os itens do Product Backlog para a sprint, em conversa com o Product Owner, com base no desempenho passado, na capacidade e na Definition of Done."),
+        opc("Product Owner", false, "O Product Owner propõe como o produto pode ganhar valor e conversa com o time, mas quem seleciona o que cabe são os Developers."),
+        opc("Agile Master", false, "O Agile Master facilita a reunião e cuida do tempo combinado, mas não escolhe os itens."),
+      ],
+    },
+  },
+  {
+    chave: "sprintBacklog", tipo: "artefato", cor: "#D99789", curto: "Sprint backlog", icone: "sprintBacklog", titulo: "Sprint backlog",
+    intro: "O Sprint backlog reúne a meta da sprint (por quê), os itens escolhidos (o quê) e um plano para entregar (como). É um plano dos Developers e muda ao longo da sprint.",
+    papeis: [
+      ["dev", "lead", "Quebra a meta em tarefas do tamanho de um dia e estima o esforço de cada uma."],
+      ["am", "support", "Ajuda a destravar dependências que aparecem no detalhamento."],
+      ["po", "support", "Fica disponível para esclarecer dúvidas de prioridade, sem definir o como."],
+    ],
+    checagem: {
+      pergunta: "O Sprint backlog pode mudar durante a sprint?",
+      opcoes: [
+        opc("Só o Product Owner pode mudar", false, "O Sprint Backlog é um plano de e para os Developers: são eles que o ajustam."),
+        opc("Não: depois do planning ele fica congelado", false, "A meta da sprint se mantém, mas o plano de como alcançá-la é ajustado durante a sprint."),
+        opc("Sim: os Developers o atualizam conforme aprendem", true, "O Sprint Backlog é atualizado ao longo da sprint, conforme o time aprende, e é a base para olhar o progresso no Daily."),
+      ],
+    },
+  },
+  {
+    chave: "daily", tipo: "execucao", cor: "#BF452A", curto: "Daily", icone: "daily", titulo: "Daily ao longo da sprint",
+    intro: "Todo dia útil da sprint, no mesmo horário e lugar, os Developers se reúnem por 15 minutos para olhar o progresso rumo à Sprint Goal e ajustar o plano do próximo dia de trabalho.",
+    papeis: [
+      ["dev", "lead", "Sincroniza o progresso do dia e expõe qualquer bloqueio para o grupo."],
+      ["am", "support", "Garante que o Daily aconteça e ajuda a remover o impedimento levantado."],
+      ["po", "none", "Normalmente não participa: o Daily é dos Developers. Se estiver trabalhando em itens da sprint, participa como Developer."],
+    ],
+    checagem: {
+      pergunta: "Qual é o objetivo do Daily?",
+      opcoes: [
+        opc("Inspecionar o progresso rumo à Sprint Goal e adaptar o plano", true, "É o propósito do Daily Scrum no Guia de 2020: olhar o progresso rumo à Sprint Goal e ajustar o Sprint Backlog, saindo com um plano para o próximo dia."),
+        opc("Relatar o status de cada pessoa ao gerente", false, "O Daily é dos Developers, para o próprio time, e não uma reunião de relato a um gerente."),
+        opc("Substituir a Sprint Review", false, "A Review é outro evento, com os stakeholders, para avaliar o resultado da sprint. O Daily acompanha o caminho até a meta."),
+      ],
+    },
+  },
+  {
+    chave: "review", tipo: "cerimonia", cor: "#092140", curto: "Sprint review", icone: "review", titulo: "Sprint review",
+    intro: "Perto do fim da sprint, o time e os stakeholders olham o que foi entregue e o que mudou no ambiente, e decidem juntos o que fazer a seguir. É uma sessão de trabalho, não apenas uma apresentação.",
+    papeis: [
+      ["po", "lead", "Valida a entrega com os stakeholders e recolhe o feedback que vira novo item."],
+      ["dev", "lead", "Demonstra o que foi construído: dados, protótipo, o que for o incremento."],
+      ["am", "support", "Facilita a sessão e o tempo de discussão."],
+    ],
+    checagem: {
+      pergunta: "O que sai da Sprint Review?",
+      opcoes: [
+        opc("A avaliação de desempenho de cada pessoa", false, "A Review olha o resultado do trabalho e o que fazer a seguir, e não a avaliação individual de pessoas."),
+        opc("Adaptações para o futuro, como ajustes no Product Backlog", true, "A Review inspeciona o resultado da sprint e define adaptações. O Product Backlog pode ser ajustado para aproveitar novas oportunidades."),
+        opc("Só a lista de tarefas concluídas", false, "A Review é uma sessão de trabalho: vai além de listar o que foi feito, e discute o que mudou e o que fazer a seguir."),
+      ],
+    },
+  },
+  {
+    chave: "retro", tipo: "cerimonia", cor: "#092140", curto: "Retrospectiva", icone: "retro", titulo: "Retrospectiva",
+    intro: "A Retrospectiva encerra a sprint. O time olha como ela foi, quanto a pessoas, interações, processos, ferramentas e Definition of Done, e planeja formas de melhorar.",
+    papeis: [
+      ["am", "lead", "Conduz a dinâmica e garante que todo mundo fale com segurança."],
+      ["dev", "lead", "Traz o que funcionou e o que travou no dia a dia da sprint."],
+      ["po", "support", "Participa como parte do time: ouve tanto quanto fala."],
+    ],
+    checagem: {
+      pergunta: "Qual é o foco da Retrospectiva?",
+      opcoes: [
+        opc("Mostrar o resultado aos stakeholders", false, "Isso é a Sprint Review. A Retrospectiva é do próprio time."),
+        opc("Definir o escopo da próxima sprint", false, "O escopo da próxima sprint se define na Sprint Planning. A Retrospectiva pode gerar melhorias que entram no Sprint Backlog."),
+        opc("Melhorar a qualidade e a eficácia do time", true, "O propósito da Retrospectiva é planejar formas de aumentar a qualidade e a eficácia do time."),
+      ],
+    },
+  },
+];
