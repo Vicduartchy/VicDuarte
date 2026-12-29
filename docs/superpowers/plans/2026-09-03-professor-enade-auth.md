@@ -16,7 +16,7 @@
 - Sem React, Vite, Tailwind ou bundler neste repositório — tudo HTML/CSS/JS puro + ES modules nativos do browser.
 - Domínio permitido: `@unichristus.edu.br` (case-insensitive), checado no cliente **e** no servidor.
 - E-mail verificado (`emailVerified === true`) é obrigatório para gerar questões, checado no cliente (gate) **e** no servidor (claim `email_verified` do token).
-- Domínios autorizados no Firebase Auth: só `localhost` (padrão) + `vicduarte.site`. Sem previews da Vercel.
+- Domínios autorizados no Firebase Auth: só `localhost` (padrão) + `vicduarte.com.br`. Sem previews da Vercel.
 - Nenhuma credencial real de Firebase entra na suíte de testes/CI — mocks de rede via Playwright `page.route`.
 - Fluxo de git: branch → PR → CI (`Testes (Playwright)`) verde → merge. `main` é protegida, sem push direto (ver CLAUDE.md). A branch `feat/professor-enade-auth` já existe com o spec commitado.
 
@@ -53,7 +53,7 @@ Isso não é coberto pela `firebase` CLI. Pedir para Vic (ou fazer, se autentica
 
 - [ ] **Step 5: Adicionar domínio autorizado (manual, Console)**
 
-https://console.firebase.google.com/project/<projectId>/authentication/settings → aba "Domínios autorizados" → adicionar `vicduarte.site`. Não adicionar nada de `*.vercel.app` (não suporta wildcard, decisão já fechada no spec).
+https://console.firebase.google.com/project/<projectId>/authentication/settings → aba "Domínios autorizados" → adicionar `vicduarte.com.br`. Não adicionar nada de `*.vercel.app` (não suporta wildcard, decisão já fechada no spec).
 
 - [ ] **Step 6: Gerar a service account e configurar a Vercel**
 

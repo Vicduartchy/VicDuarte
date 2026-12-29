@@ -848,12 +848,12 @@ Run: `gh pr merge --squash --delete-branch` (só depois da CI verde).
 
 - [ ] **Step 4: Verificação real em produção (escrita do evento)**
 
-Igual ao que foi feito depois do merge da autenticação (PR #24/#25): gerar uma questão de verdade contra `https://vicduarte.site` (com um usuário verificado — pode ser via conta de teste descartável + `email_verified` setado manualmente não é possível via self-service, então usar uma conta real logada, ou aceitar que a auditoria de sucesso só é 100% testável com uma conta verificada de verdade) e depois checar no Console do Firestore (`geracoes`) se o documento foi criado com os campos certos. Essa é a única forma de confirmar de ponta a ponta que a escrita funciona com o Firestore real (o teste automatizado só cobre a lógica de isolamento de erro, não a integração real).
+Igual ao que foi feito depois do merge da autenticação (PR #24/#25): gerar uma questão de verdade contra `https://vicduarte.com.br` (com um usuário verificado — pode ser via conta de teste descartável + `email_verified` setado manualmente não é possível via self-service, então usar uma conta real logada, ou aceitar que a auditoria de sucesso só é 100% testável com uma conta verificada de verdade) e depois checar no Console do Firestore (`geracoes`) se o documento foi criado com os campos certos. Essa é a única forma de confirmar de ponta a ponta que a escrita funciona com o Firestore real (o teste automatizado só cobre a lógica de isolamento de erro, não a integração real).
 
 - [ ] **Step 5: Verificação real em produção (painel)**
 
-Logar como Vic (admin) em `https://vicduarte.site/professor-enade-admin.html` e confirmar que as métricas aparecem. Logar com uma conta que não está em `admins` e confirmar que aparece "Esta área é restrita a administradores."
+Logar como Vic (admin) em `https://vicduarte.com.br/professor-enade-admin.html` e confirmar que as métricas aparecem. Logar com uma conta que não está em `admins` e confirmar que aparece "Esta área é restrita a administradores."
 
 - [ ] **Step 6: Reportar pra Vic**
 
-Avisar que o painel está no ar, o link direto (`https://vicduarte.site/professor-enade-admin.html` — não tem link na navbar, é acesso direto por enquanto), e que novos admins são adicionados manualmente em `admins/{uid}` pelo Console do Firestore.
+Avisar que o painel está no ar, o link direto (`https://vicduarte.com.br/professor-enade-admin.html` — não tem link na navbar, é acesso direto por enquanto), e que novos admins são adicionados manualmente em `admins/{uid}` pelo Console do Firestore.

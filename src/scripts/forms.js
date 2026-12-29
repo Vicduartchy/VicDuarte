@@ -1,6 +1,6 @@
 (function(){
 /* Só envia de verdade no site publicado. Em testes e pré-visualizações, nada vai para o Google Forms. */
-var ENVIAR_DE_VERDADE=["vicduarte.site","www.vicduarte.site","vicduarte.com","www.vicduarte.com","vicduarte.com.br","www.vicduarte.com.br","vic-duarte-site.vercel.app"].indexOf(location.hostname)>-1;
+var ENVIAR_DE_VERDADE=["vicduarte.com","www.vicduarte.com","vicduarte.com.br","www.vicduarte.com.br","vic-duarte-site.vercel.app"].indexOf(location.hostname)>-1;
 var CONTATO_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSfsaINw-uKV28yufcVIvg29HUhF2D1C3ThgMGpvcnKh9C8rGA/formResponse";
 var CONTATO_ENTRIES={nome:"entry.480878022",email:"entry.1948098138",organizacao:"entry.955846278",assunto:"entry.470642000",mensagem:"entry.972516083"};
 var ASSUNTO_GF={consultoria:"consultoria",palestra:"palestra ou workshop",livro:"livro",parceria:"convite ou parceria"}; /* texto exato das opções no Google Forms */

@@ -1,7 +1,7 @@
 # Design: Testes Automatizados com Playwright
 
 **Data:** 2026-06-18  
-**Projeto:** vicduarte.site  
+**Projeto:** vicduarte.com.br  
 **Stack:** HTML/CSS/JS estático, Bootstrap 5.3, deploy via GitHub → Vercel
 
 ---
