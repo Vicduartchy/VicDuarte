@@ -46,6 +46,7 @@ src/pages/                     # Páginas novas: index, experimentacoes/, livro/
 src/data/ferramentas.json      # Ferramentas (textos, imagens, links): uma ferramenta nova = um bloco neste arquivo
 src/data/publicacoes.json      # Os 12 posts do LinkedIn
 src/styles/ · src/scripts/     # CSS e JS do site novo (site.js, forms.js, filtro.js, tools.js, concursos.js, simulador.js)
+src/scripts/simulador/         # Simulador de sprint: roteiro.js (todo o texto e os dados), checagem.js, acoes.js, resumo.js, dom.js
 public/assets/                 # Logo, fonte, fotos e capturas em WebP (use scripts/otimizar-imagens.mjs)
 public/professor-enade.html · concursos/data/ · static/   # PROFESSOR-ENADE (antigo) e os JSON de questões dos Concursos
 api/                           # Funções serverless (Gemini, métricas)
