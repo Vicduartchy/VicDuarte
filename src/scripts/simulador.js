@@ -1,43 +1,7 @@
 // Simulador de ciclo de sprint. Tudo roda no navegador; nenhum dado é coletado.
 // O HTML é montado com textContent (sem innerHTML), então o conteúdo abaixo nunca vira código.
 
-const SVGNS = "http://www.w3.org/2000/svg";
-
-function el(tag, attrs = {}, ...filhos) {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === false || v == null) continue;
-    if (k === "class") n.className = v;
-    else if (k === "text") n.textContent = v;
-    else n.setAttribute(k, v === true ? "" : v);
-  }
-  for (const f of filhos.flat()) if (f != null) n.append(f);
-  return n;
-}
-
-function svg(tag, attrs = {}) {
-  const n = document.createElementNS(SVGNS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  return n;
-}
-
-const ICONES = {
-  backlog: "M4 6h16M4 12h16M4 18h11",
-  planning: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
-  sprintBacklog: "M7.5 4.5h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM8.5 12l2.3 2.3L16 9",
-  daily: "M4 5.5h16v10H8.5L4.5 19V5.5z",
-  review: "M2.5 12s3.8-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.8 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z",
-  retro: "M4.5 12a7.5 7.5 0 0 1 13-5M19.5 12a7.5 7.5 0 0 1-13 5M17 4v4h-4M7 20v-4h4",
-  po: "M12 4.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zM5 19c1.4-3.6 4-5.2 7-5.2s5.6 1.6 7 5.2",
-  am: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM15.2 8.8l-2 4.4-4.4 2 2-4.4z",
-  dev: "M8 6.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM16 6.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2zM3 19c1-2.7 2.8-4.1 5-4.1s4 1.4 5 4.1M11 19c1-2.7 2.8-4.1 5-4.1s4 1.4 5 4.1",
-};
-
-function icone(chave) {
-  const s = svg("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", focusable: "false" });
-  s.append(svg("path", { d: ICONES[chave], stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  return s;
-}
+import { el, svg, icone } from "./simulador/dom.js";
 
 const PAPEIS = {
   po: { nome: "Product Owner", cor: "#D99789", resumo: "Dono do backlog: decide o quê e o porquê, não o como." },
@@ -45,7 +9,6 @@ const PAPEIS = {
   dev: { nome: "Time de desenvolvimento", cor: "#092140", resumo: "Time multidisciplinar que estima, executa e entrega o incremento." },
 };
 const NIVEL = { lead: "Conduz", support: "Apoia", none: "Não participa" };
-const TEXTO_FILTRO = "Filtre por papel para ver onde cada um entra no ciclo, ou escolha uma etapa para ver os três juntos.";
 
 const prioridade = { alta: "Alta", media: "Média", baixa: "Baixa" };
 const p = (t) => el("p", { text: t });
@@ -187,10 +150,10 @@ function iniciar() {
   const raiz = document.getElementById("simulador");
   if (!raiz) return;
   const n = ETAPAS.length;
-  const estado = { atual: 0, dia: 0, papel: null };
+  // `dia` é do corpo() antigo do Daily e sai na Task 2.
+  const estado = { atual: 0, escolhas: {}, checagens: {}, dia: 0 };
 
-  const filtro = document.getElementById("filtro-papeis");
-  const resumo = document.getElementById("resumo-papel");
+  const indicador = document.getElementById("indicador");
   const passos = document.getElementById("passos");
   const aneis = document.getElementById("anel");
   const pill = document.getElementById("pill");
@@ -200,7 +163,7 @@ function iniciar() {
   const next = document.getElementById("avancar");
   const status = document.getElementById("status");
 
-  // Anel (só aparece em telas largas; no celular os passos viram uma grade de botões)
+  // Anel (só aparece em telas largas; no celular os passos viram 6 marcadores numerados)
   const cx = 240, cy = 240, rE = 150, rI = 100, gap = 8, fatia = 360 / n;
   const polar = (r, a) => ({ x: cx + r * Math.cos(((a - 90) * Math.PI) / 180), y: cy + r * Math.sin(((a - 90) * Math.PI) / 180) });
   const fatias = [];
@@ -216,8 +179,10 @@ function iniciar() {
     aneis.append(path);
     fatias.push(path);
     const pt = polar(206, mid);
-    const b = el("button", { type: "button", class: "passo", "data-i": String(i) },
-      el("span", { class: "passo-ico" }, icone(e.icone)), el("span", { class: "passo-txt", text: e.curto }));
+    const b = el("button", { type: "button", class: "passo", "data-i": String(i), "aria-label": e.curto },
+      el("span", { class: "passo-n", "aria-hidden": "true", text: String(i + 1) }),
+      el("span", { class: "passo-ico", "aria-hidden": "true" }, icone(e.icone)),
+      el("span", { class: "passo-txt", "aria-hidden": "true", text: e.curto }));
     b.style.setProperty("--x", ((pt.x / 480) * 100).toFixed(2) + "%");
     b.style.setProperty("--y", ((pt.y / 480) * 100).toFixed(2) + "%");
     b.style.setProperty("--cor", e.cor);
@@ -234,17 +199,12 @@ function iniciar() {
     return el("div", { class: "papeis" }, el("div", { class: "papeis-t mono", text: "Quem conduz esta etapa" }),
       e.papeis.map(([id, nivel, nota]) => {
         const r = PAPEIS[id];
-        const li = el("div", { class: `papel ${nivel === "none" ? "nao" : ""} ${estado.papel === id ? "foco" : ""}` },
+        return el("div", { class: `papel ${nivel === "none" ? "nao" : ""}` },
           el("span", { class: "avatar", style: `--c:${r.cor};--ic:${id === "po" ? "#092140" : "#fff"}` }, icone(id)),
           el("div", { class: "papel-info" },
             el("div", { class: "papel-topo" }, el("span", { class: "papel-nome", text: r.nome }), el("span", { class: `nivel ${nivel}`, text: NIVEL[nivel] })),
             el("p", { class: "papel-nota", text: nota })));
-        return li;
       }));
-  }
-
-  function envolve(e, i) {
-    return !estado.papel || e.papeis.some(([id, nivel]) => id === estado.papel && nivel !== "none");
   }
 
   function desenhar() {
@@ -257,16 +217,15 @@ function iniciar() {
       const ativa = i === estado.atual;
       f.classList.toggle("ativa", ativa);
       f.style.transform = ativa ? `translate(${f.dataset.dx}px, ${f.dataset.dy}px)` : "";
-      f.style.opacity = envolve(ETAPAS[i], i) ? "1" : "0.2";
     });
     passos.querySelectorAll(".passo").forEach((b, i) => {
       b.classList.toggle("ativo", i === estado.atual);
-      b.classList.toggle("fora", !envolve(ETAPAS[i], i));
       if (i === estado.atual) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
     const cs = document.getElementById("centro-sub");
     cs.textContent = `passo ${estado.atual + 1} de ${n}`;
     cs.style.fill = e.cor;
+    indicador.textContent = `Etapa ${estado.atual + 1} de ${n} · ${e.curto}`;
     status.textContent = `Etapa ${estado.atual + 1} de ${n}: ${e.titulo}`;
     prev.disabled = estado.atual === 0;
     next.textContent = estado.atual === n - 1 ? "Reiniciar ciclo ↻" : "Avançar →";
@@ -275,7 +234,7 @@ function iniciar() {
   const painel = document.querySelector(".painel");
   function ir(i) {
     estado.atual = i; estado.dia = 0; desenhar();
-    // No celular o painel fica abaixo dos botões: leva a tela até o início dele.
+    // No celular o painel fica abaixo dos marcadores: leva a tela até o início dele.
     if (window.innerWidth < 960) {
       const topo = painel.getBoundingClientRect().top;
       if (topo < 60 || topo > window.innerHeight * 0.6) {
@@ -284,22 +243,6 @@ function iniciar() {
       }
     }
   }
-
-  // Filtro por papel
-  const botoes = [["", "Todos", null], ...Object.entries(PAPEIS).map(([id, r]) => [id, r.nome, id])].map(([id, nome, ic]) => {
-    const b = el("button", { type: "button", class: "chip-papel", "aria-pressed": String(id === ""), "data-papel": id },
-      ic ? icone(ic) : null, el("span", { text: nome }));
-    if (id) b.style.setProperty("--c", PAPEIS[id].cor);
-    b.addEventListener("click", () => {
-      estado.papel = id || null;
-      botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      resumo.textContent = estado.papel ? PAPEIS[estado.papel].resumo : TEXTO_FILTRO;
-      desenhar();
-    });
-    return b;
-  });
-  filtro.replaceChildren(...botoes);
-  resumo.textContent = TEXTO_FILTRO;
 
   prev.addEventListener("click", () => { if (estado.atual > 0) ir(estado.atual - 1); });
   next.addEventListener("click", () => ir(estado.atual < n - 1 ? estado.atual + 1 : 0));
