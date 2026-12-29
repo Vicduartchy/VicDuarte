@@ -318,3 +318,73 @@ test('escolhas das etapas 3 e 4 persistem ao voltar', async ({ page }) => {
   await acao(page, 'daily').getByRole('tab', { name: 'Dia 5' }).click();
   await expect(acao(page, 'daily').locator('.opcao-dia.certa')).toHaveCount(1);
 });
+
+// ---- Ações das etapas 5 e 6 (Task 5) ----
+test('review: marcar e confirmar', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 4);
+  const a = acao(page, 'review');
+  await expect(a.locator('.comentario')).toHaveCount(3);
+  await a.locator('.comentario').nth(0).click();
+  await a.locator('.comentario').nth(1).click();
+  await expect(a.locator('.comentario').nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toContainText('Product Goal');
+  await expect(a.locator('.devolutiva')).toContainText('sessão de trabalho');
+});
+
+test('review: confirmar sem marcar nada não quebra', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 4);
+  const a = acao(page, 'review');
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toBeVisible();
+  await expect(page.locator('#avancar')).toBeEnabled();
+});
+
+const classificar = async (a, cats) => {
+  for (let i = 0; i < 6; i++) await a.locator('.cartao').nth(i).locator(`.cat[data-cat="${cats[i]}"]`).click();
+};
+const CATS = ['funcionou', 'funcionou', 'funcionou', 'atrapalhou', 'atrapalhou', 'atrapalhou'];
+
+test('retro: 6 cartões liberam a escolha da melhoria', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 5);
+  const a = acao(page, 'retro');
+  await expect(a.locator('.cartao')).toHaveCount(6);
+  await expect(a.locator('.melhoria')).toBeHidden();
+  for (let i = 0; i < 5; i++) await a.locator('.cartao').nth(i).locator('.cat').first().click();
+  await expect(a.locator('.melhoria')).toBeHidden();
+  await a.locator('.cartao').nth(5).locator('.cat').last().click();
+  await expect(a.locator('.melhoria .opcao')).toHaveCount(3);
+  await a.locator('.melhoria .opcao').first().click();
+  await expect(a.locator('.devolutiva')).toContainText('Sprint Backlog');
+});
+
+test('retro: reclassificar troca a escolha sem duplicar', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 5);
+  const a = acao(page, 'retro');
+  const c = a.locator('.cartao').first();
+  await c.locator('.cat[data-cat="funcionou"]').click();
+  await c.locator('.cat[data-cat="atrapalhou"]').click();
+  await expect(c.locator('.cat[aria-pressed="true"]')).toHaveCount(1);
+  await expect(c.locator('.cat[data-cat="atrapalhou"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(a.locator('.cartao')).toHaveCount(6);
+});
+
+test('escolhas das etapas 5 e 6 persistem ao voltar', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 4);
+  await acao(page, 'review').locator('.comentario').nth(2).click();
+  await acao(page, 'review').locator('.confirmar').click();
+  await irPara(page, 5);
+  await classificar(acao(page, 'retro'), CATS);
+  await acao(page, 'retro').locator('.melhoria .opcao').first().click();
+  await irPara(page, 4);
+  await expect(acao(page, 'review').locator('.comentario').nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(acao(page, 'review').locator('.devolutiva')).toBeVisible();
+  await irPara(page, 5);
+  await expect(acao(page, 'retro').locator('.cartao').nth(4).locator('.cat[data-cat="atrapalhou"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(acao(page, 'retro').locator('.melhoria .opcao.certa')).toHaveCount(1);
+});

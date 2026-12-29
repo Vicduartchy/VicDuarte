@@ -75,6 +75,14 @@ button:disabled{opacity:.35;cursor:default}
 .tarefa-escolha,.tarefa-feita{min-height:52px}
 .opcao-dia{background:#fff}
 .passo2{margin-top:14px}
+.cartoes{list-style:none;display:grid;gap:8px;margin:10px 0;padding:0}
+.cartao{background:#fff;padding:10px 12px;display:grid;gap:8px;font-size:15px}
+.cartao .cats{display:flex;gap:8px}
+.cat{flex:1;min-height:44px;border:1.5px solid rgba(9,33,64,.25);background:#fff;font-weight:700;font-size:14px}
+.cat[aria-pressed=true][data-cat=funcionou]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat[aria-pressed=true][data-cat=atrapalhou]{background:var(--coral);border-color:var(--coral);color:#fff}
+.melhoria{margin-top:12px}
+.melhoria[hidden]{display:none}
 .soma{font-weight:700}
 .aviso{background:var(--rc);color:var(--navy);padding:10px 14px;font-size:15px}
 .aviso[hidden]{display:none}

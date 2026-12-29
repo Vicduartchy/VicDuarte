@@ -195,4 +195,33 @@ export const ACOES = {
     ],
     fecho: "O Daily tem 15 minutos, é dos Developers, olha o progresso rumo à Sprint Goal e termina com um plano para o próximo dia de trabalho. O Guia do Scrum 2020 não prescreve perguntas fixas: o time escolhe a técnica.",
   },
+  review: {
+    titulo: "Sua vez: escute os stakeholders",
+    contexto: "Entrega do exemplo: 8 de 10 entrevistas concluídas. Causas encontradas: falta de plano de carreira, remuneração abaixo do mercado e gestor pouco presente. Marque os comentários que viram item no Product Backlog.",
+    comentarios: [
+      { texto: "Aprofundar a causa 'gestor pouco presente' na próxima sprint.", porque: "Liga-se direto ao Product Goal (reduzir a saída de vendedores) e nasce do que a sprint descobriu. Bom candidato a item." },
+      { texto: "Trocar o relatório por um painel de acompanhamento.", porque: "Pode virar item, provavelmente com prioridade menor: ajuda a acompanhar o tema, mas não ataca as causas." },
+      { texto: "Contratar mais 5 vendedores já.", porque: "Foge do Product Goal atual e do que a sprint tratou. Pode entrar no backlog para o Product Owner avaliar, sem passar na frente do resto." },
+    ],
+    fecho: "A Review é uma sessão de trabalho, não só uma apresentação, e o resultado pode ajustar o Product Backlog.",
+  },
+  retro: {
+    titulo: "Sua vez: faça a retrospectiva",
+    contexto: "Classifique cada cartão como algo que funcionou ou que atrapalhou. Depois escolha a melhoria.",
+    cartoes: [
+      ["Entrevistas presenciais deram respostas mais ricas que um formulário", "funcionou"],
+      ["Roteiro pronto já no dia 2", "funcionou"],
+      ["O Daily curto ajudou a reagendar rápido", "funcionou"],
+      ["A agenda do RH atrasou 2 entrevistas", "atrapalhou"],
+      ["3 entrevistas foram remarcadas", "atrapalhou"],
+      ["Consolidar a planilha levou mais do que as 4h estimadas", "atrapalhou"],
+    ],
+    pergMelhoria: "Qual melhoria o time leva para a próxima sprint?",
+    melhorias: [
+      { texto: "Alinhar a agenda com o RH antes de a sprint começar.", certa: true, porque: "Liga-se ao problema que mais atrasou a sprint." },
+      { texto: "Fazer mais reuniões de acompanhamento.", certa: false, porque: "Mais reuniões não resolvem a causa do atraso, que foi a agenda do RH." },
+      { texto: "Aumentar a meta da próxima sprint.", certa: false, porque: "Aumentar a meta sem tratar o que travou repete o problema." },
+    ],
+    fecho: "As melhorias de maior impacto podem entrar já no Sprint Backlog da próxima sprint.",
+  },
 };

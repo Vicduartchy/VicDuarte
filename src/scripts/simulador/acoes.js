@@ -212,7 +212,85 @@ function montarDaily(dados, estado, aoConcluir) {
     el("div", { class: "dia-abas", role: "tablist", "aria-label": "Dias da sprint" }, abas), painel, dev);
 }
 
-const MONTADORES = { backlog: montarBacklog, planning: montarPlanning, sprintBacklog: montarSprintBacklog, daily: montarDaily };
+function montarReview(dados, estado, aoConcluir) {
+  const e = (estado.escolhas.review ||= { viram: [], confirmado: false });
+  const dev = devolutivaVazia();
+  const botoes = dados.comentarios.map((c) => {
+    const b = el("button", { type: "button", class: "escolha comentario", "aria-pressed": String(e.viram.includes(c.texto)) },
+      el("span", { class: "caixa", "aria-hidden": "true", text: "✓" }), el("span", { class: "nome", text: c.texto }));
+    b.addEventListener("click", () => {
+      const marcado = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(marcado));
+      e.viram = marcado ? [...e.viram, c.texto] : e.viram.filter((x) => x !== c.texto);
+      e.confirmado = false; dev.hidden = true;
+    });
+    return el("li", {}, b);
+  });
+
+  function mostrar() {
+    const intro = e.viram.length === 0 ? "Você não marcou nenhum comentário para virar item." : `Você marcou ${e.viram.length} de ${dados.comentarios.length} comentários.`;
+    dev.replaceChildren(el("p", { text: intro }),
+      ...dados.comentarios.map((c) => el("p", {}, el("strong", { text: e.viram.includes(c.texto) ? "Marcado: " : "Não marcado: " }), `"${c.texto}" ${c.porque}`)),
+      el("p", { text: dados.fecho }));
+    dev.hidden = false;
+  }
+
+  const confirmar = el("button", { type: "button", class: "btn confirmar", text: "Confirmar" });
+  confirmar.addEventListener("click", () => { e.confirmado = true; mostrar(); aoConcluir(); });
+  if (e.confirmado) mostrar();
+  return el("div", { class: "acao", "data-acao": "review" },
+    el("div", { class: "papeis-t mono", text: dados.titulo }),
+    el("p", { text: dados.contexto }), el("ul", { class: "escolhas" }, botoes), confirmar, dev);
+}
+
+function montarRetro(dados, estado, aoConcluir) {
+  const e = (estado.escolhas.retro ||= { cartoes: {}, melhoria: "" });
+  const dev = devolutivaVazia();
+  const melhoria = el("div", { class: "melhoria", hidden: true });
+
+  function desenharMelhoria() {
+    const completos = dados.cartoes.every(([t]) => e.cartoes[t]);
+    melhoria.hidden = !completos;
+    if (!completos) { melhoria.replaceChildren(); dev.hidden = true; return; }
+    const botoes = dados.melhorias.map((m) => {
+      const b = el("button", { type: "button", class: "opcao", text: m.texto });
+      if (e.melhoria) { b.classList.toggle("certa", m.certa); b.classList.toggle("errada", m.texto === e.melhoria && !m.certa); }
+      b.addEventListener("click", () => { e.melhoria = m.texto; desenharMelhoria(); aoConcluir(); });
+      return b;
+    });
+    melhoria.replaceChildren(el("p", { class: "pergunta", text: dados.pergMelhoria }), ...botoes);
+    if (!e.melhoria) { dev.hidden = true; return; }
+    const m = dados.melhorias.find((x) => x.texto === e.melhoria);
+    const melhor = dados.melhorias.find((x) => x.certa);
+    dev.replaceChildren(
+      el("p", {}, el("strong", { text: m.certa ? "Boa escolha. " : "Ainda não. " }), m.porque),
+      m.certa ? null : el("p", {}, el("strong", { text: "Melhor caminho: " }), `${melhor.texto} ${melhor.porque}`),
+      el("p", { text: dados.fecho }));
+    dev.hidden = false;
+  }
+
+  const cartoes = dados.cartoes.map(([texto]) => {
+    const botao = (cat, rotulo) => {
+      const b = el("button", { type: "button", class: "cat", "data-cat": cat, "aria-pressed": String(e.cartoes[texto] === cat), text: rotulo });
+      b.addEventListener("click", () => {
+        e.cartoes[texto] = cat;
+        linha.querySelectorAll(".cat").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.cat === cat)));
+        desenharMelhoria();
+      });
+      return b;
+    };
+    const linha = el("li", { class: "cartao" }, el("span", { class: "nome", text: texto }),
+      el("span", { class: "cats" }, botao("funcionou", "Funcionou"), botao("atrapalhou", "Atrapalhou")));
+    return linha;
+  });
+
+  desenharMelhoria();
+  return el("div", { class: "acao", "data-acao": "retro" },
+    el("div", { class: "papeis-t mono", text: dados.titulo }),
+    el("p", { text: dados.contexto }), el("ul", { class: "cartoes" }, cartoes), melhoria, dev);
+}
+
+const MONTADORES = { backlog: montarBacklog, planning: montarPlanning, sprintBacklog: montarSprintBacklog, daily: montarDaily, review: montarReview, retro: montarRetro };
 
 // Devolve o elemento .acao da etapa. Etapas ainda sem ação voltam um .acao vazio (escondido por CSS).
 export function montarAcao(chave, estado, aoConcluir) {
@@ -221,6 +299,16 @@ export function montarAcao(chave, estado, aoConcluir) {
 }
 
 const RESUMIDORES = {
+  review(estado) {
+    const e = estado.escolhas.review;
+    return e?.confirmado ? `Você marcou ${e.viram.length} de 3 comentários para virar item no Product Backlog.` : NADA;
+  },
+  retro(estado) {
+    const e = estado.escolhas.retro;
+    const n = Object.keys(e?.cartoes || {}).length;
+    if (!n) return NADA;
+    return e.melhoria ? `Você classificou ${n} de 6 cartões e escolheu a melhoria: ${e.melhoria}` : `Você classificou ${n} de 6 cartões e não escolheu a melhoria.`;
+  },
   sprintBacklog(estado) {
     const e = estado.escolhas.sprintBacklog;
     return e?.confirmado ? `Você ligou ${e.vinculadas.length} tarefa(s) à Sprint Goal e marcou ${e.feitas.length} como feita(s).` : NADA;
