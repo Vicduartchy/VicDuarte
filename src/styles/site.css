@@ -74,3 +74,5 @@ header.site nav a:not(.cta){display:inline-flex;align-items:center;min-height:44
 .foot .fb{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(242,242,242,.2);margin-top:36px;padding-top:18px;font-size:14px;opacity:.8}
 .foot a:focus-visible{outline-color:var(--rc)}
 @media(max-width:800px){.foot .cx{padding:0 22px}.foot .fg{grid-template-columns:1fr}.foot nav{grid-template-columns:1fr 1fr}}
+/* Celular: alvos de toque de pelo menos 44 px em links do rodapé e da trilha de navegação */
+@media(max-width:800px){.foot nav a{min-height:44px}.crumb a{display:inline-block;padding:14px 2px;margin:-14px 0}}

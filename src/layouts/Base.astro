@@ -3,7 +3,10 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/base.css";
 import "../styles/site.css";
-const { titulo, descricao = "Vic Duarte: professora e Agile Coach. Gestão ágil de projetos, Kanban, livro e ferramentas feitas com IA.", active = "", home = false, noindex = false } = Astro.props;
+const SITE = "https://vicduarte.com.br";
+const { titulo, descricao = "Vic Duarte: professora e Agile Coach. Gestão ágil de projetos, Kanban, livro e ferramentas feitas com IA.", active = "", home = false, noindex = false, imagem = "/assets/og.png" } = Astro.props;
+const url = new URL(Astro.url.pathname, SITE).href;
+const img = new URL(imagem, SITE).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -14,7 +17,23 @@ const { titulo, descricao = "Vic Duarte: professora e Agile Coach. Gestão ágil
 <meta name="description" content={descricao}>
 <meta name="theme-color" content="#092140">
 {noindex && <meta name="robots" content="noindex">}
-<link rel="icon" href="/assets/favicon.svg">
+{!noindex && <link rel="canonical" href={url}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vic Duarte">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descricao}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={img}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={descricao}>
+<meta name="twitter:image" content={img}>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
