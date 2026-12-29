@@ -137,3 +137,98 @@ test('setas do teclado não trocam de etapa com o foco numa opção', async ({ p
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#indicador')).toHaveText('Etapa 1 de 6 · Product backlog');
 });
+
+// ---- Ações das etapas 1 e 2 (Task 3) ----
+const acao = (page, chave) => page.locator(`.acao[data-acao="${chave}"]`);
+const TURNOVER = 'Reduzir turnover na equipe de vendas';
+
+test('backlog: botões sobem e descem os itens', async ({ page }) => {
+  await page.goto(URL);
+  const a = acao(page, 'backlog');
+  const itens = a.locator('.ordem li');
+  await expect(itens).toHaveCount(5);
+  await expect(itens.first().locator('.sobe')).toBeDisabled();
+  await expect(itens.last().locator('.desce')).toBeDisabled();
+  await expect(itens.nth(3)).toContainText(TURNOVER);
+  for (let i = 0; i < 3; i++) await a.locator('.ordem li', { hasText: TURNOVER }).locator('.sobe').click();
+  await expect(itens.first()).toContainText(TURNOVER);
+  await a.locator('.ordem li', { hasText: TURNOVER }).locator('.desce').click();
+  await expect(itens.nth(1)).toContainText(TURNOVER);
+});
+
+test('backlog: confirmar com o item certo no topo cita o Product Goal', async ({ page }) => {
+  await page.goto(URL);
+  const a = acao(page, 'backlog');
+  await expect(a.locator('.devolutiva')).toBeHidden();
+  for (let i = 0; i < 3; i++) await a.locator('.ordem li', { hasText: TURNOVER }).locator('.sobe').click();
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toBeVisible();
+  await expect(a.locator('.devolutiva')).toContainText('Product Goal');
+});
+
+test('backlog: confirmar com outro item no topo explica qual se liga ao objetivo', async ({ page }) => {
+  await page.goto(URL);
+  const a = acao(page, 'backlog');
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toContainText('ajuda');
+  await expect(a.locator('.devolutiva')).toContainText(TURNOVER);
+  await expect(page.locator('#avancar')).toBeEnabled();
+});
+
+test('planning: soma, aviso de capacidade e Avançar sempre livre', async ({ page }) => {
+  await page.goto(URL);
+  await page.locator('#avancar').click();
+  const a = acao(page, 'planning');
+  const itens = a.locator('.item-plan');
+  await expect(itens).toHaveCount(4);
+  await expect(a.locator('.soma')).toContainText('0 de 18');
+  await expect(a.locator('.aviso')).toBeHidden();
+  for (let i = 0; i < 4; i++) await itens.nth(i).click();
+  await expect(a.locator('.soma')).toContainText('26 de 18');
+  await expect(a.locator('.aviso')).toBeVisible();
+  for (let i = 1; i < 4; i++) await itens.nth(i).click();
+  await expect(a.locator('.soma')).toContainText('8 de 18');
+  await expect(a.locator('.aviso')).toBeHidden();
+  await expect(page.locator('#avancar')).toBeEnabled();
+});
+
+test('planning: escolher uma lista de tarefas como meta é explicado', async ({ page }) => {
+  await page.goto(URL);
+  await page.locator('#avancar').click();
+  const a = acao(page, 'planning');
+  await expect(a.locator('.meta-opcao')).toHaveCount(3);
+  await a.locator('.meta-opcao', { hasText: 'Agendar entrevistas' }).click();
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toBeVisible();
+  await expect(a.locator('.devolutiva')).toContainText('lista de tarefas');
+});
+
+test('planning: confirmar sem escolher nada não quebra', async ({ page }) => {
+  await page.goto(URL);
+  await page.locator('#avancar').click();
+  const a = acao(page, 'planning');
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toBeVisible();
+  await expect(a.locator('.devolutiva')).toContainText('nenhum item');
+});
+
+test('escolhas das etapas 1 e 2 persistem ao voltar', async ({ page }) => {
+  await page.goto(URL);
+  await acao(page, 'backlog').locator('.ordem li', { hasText: TURNOVER }).locator('.sobe').click();
+  await acao(page, 'backlog').locator('.confirmar').click();
+  await page.locator('#avancar').click();
+  await acao(page, 'planning').locator('.item-plan').first().click();
+  await acao(page, 'planning').locator('.meta-opcao').first().click();
+  await page.locator('#voltar').click();
+  await expect(acao(page, 'backlog').locator('.ordem li').nth(2)).toContainText(TURNOVER);
+  await page.locator('#avancar').click();
+  await expect(acao(page, 'planning').locator('.item-plan').first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(acao(page, 'planning').locator('.meta-opcao').first()).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('setas do teclado não trocam de etapa com o foco numa ação', async ({ page }) => {
+  await page.goto(URL);
+  await acao(page, 'backlog').locator('.sobe').nth(1).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#indicador')).toHaveText('Etapa 1 de 6 · Product backlog');
+});

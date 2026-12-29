@@ -57,6 +57,25 @@ button:disabled{opacity:.35;cursor:default}
 .destaque{background:var(--fundo);border-left:4px solid var(--navy);padding:14px 16px;font-size:15px;margin-top:14px}
 
 .intro{margin:0 0 14px}
+.acao{margin-top:18px;padding:16px;background:var(--fundo)}
+.acao:empty{display:none}
+.acao .papeis-t{margin-bottom:8px}
+.acao p{margin:0 0 10px}
+.ordem{list-style:none;display:grid;gap:6px;margin:10px 0 14px;padding:0}
+.ordem li{display:flex;align-items:center;gap:8px;background:#fff;padding:4px 4px 4px 12px;min-height:52px}
+.ordem .pos{flex:none;font-weight:700;color:var(--coral);width:18px}
+.ordem .nome{flex:1;font-size:15px}
+.mover{flex:none;width:44px;height:44px;border:1.5px solid rgba(9,33,64,.25);background:#fff;font-size:18px;font-weight:700}
+.mover:hover:not(:disabled){border-color:var(--navy)}
+.escolhas{list-style:none;display:grid;gap:6px;margin:10px 0;padding:0}
+.escolha{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;background:#fff;border:1.5px solid rgba(9,33,64,.25);text-align:left;font-size:15px}
+.escolha[aria-pressed=true]{border-color:var(--coral);background:#fdf3f0}
+.escolha .nome{flex:1}.escolha .horas{font-size:13px;opacity:.7}
+.escolha[aria-pressed=true] .caixa{background:var(--coral);border-color:var(--coral);color:#fff}
+.soma{font-weight:700}
+.aviso{background:var(--rc);color:var(--navy);padding:10px 14px;font-size:15px}
+.aviso[hidden]{display:none}
+.acao .confirmar{margin-top:10px}
 .checagem{margin-top:22px;padding-top:18px;border-top:1px solid var(--fundo)}
 .pergunta{font-weight:700;font-size:17px;margin:0 0 12px}
 .opcao{display:block;width:100%;min-height:44px;text-align:left;padding:10px 14px;margin:0 0 8px;border:1.5px solid rgba(9,33,64,.25);background:#fff;font-weight:600;font-size:15px;line-height:1.4}

@@ -4,6 +4,7 @@
 import { el, svg, icone } from "./simulador/dom.js";
 import { PAPEIS, NIVEL, ROTULO, ETAPAS } from "./simulador/roteiro.js";
 import { montarChecagem } from "./simulador/checagem.js";
+import { montarAcao } from "./simulador/acoes.js";
 
 function iniciar() {
   const raiz = document.getElementById("simulador");
@@ -70,7 +71,7 @@ function iniciar() {
     pill.className = `pill ${e.tipo}`;
     pill.textContent = ROTULO[e.tipo];
     titulo.textContent = e.titulo;
-    corpo.replaceChildren(el("p", { class: "intro", text: e.intro }), montarChecagem(e, estado, () => {}), papeisHtml(e));
+    corpo.replaceChildren(el("p", { class: "intro", text: e.intro }), montarAcao(e.chave, estado, () => {}), montarChecagem(e, estado, () => {}), papeisHtml(e));
     fatias.forEach((f, i) => {
       const ativa = i === estado.atual;
       f.classList.toggle("ativa", ativa);

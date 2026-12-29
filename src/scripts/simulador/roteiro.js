@@ -124,3 +124,39 @@ export const ETAPAS = [
     },
   },
 ];
+
+// Dados das ações. Exemplo ilustrativo; capacidade e esforço são fictícios.
+export const ACOES = {
+  backlog: {
+    titulo: "Sua vez: ordene o backlog",
+    contexto: "Você faz o papel do Product Owner. Product Goal do exemplo: reduzir a saída de vendedores neste semestre. Suba o item que mais se liga a esse objetivo.",
+    itens: [
+      "Estruturar plano de carreira comercial",
+      "Aplicar pesquisa de clima organizacional",
+      "Programa de reconhecimento entre pares",
+      "Reduzir turnover na equipe de vendas",
+      "Criar trilha de onboarding para vendas",
+    ],
+    alvo: "Reduzir turnover na equipe de vendas",
+    fecho: "Ordenar o Product Backlog é responsabilidade do Product Owner.",
+  },
+  planning: {
+    titulo: "Sua vez: planeje a sprint",
+    capacidade: 18,
+    contexto: "Exemplo ilustrativo: a sprint anterior entregou 18 pontos, então essa é a capacidade do time. Marque os itens que cabem nesta sprint.",
+    itens: [
+      ["Reduzir turnover na equipe de vendas", 8],
+      ["Estruturar plano de carreira comercial", 8],
+      ["Aplicar pesquisa de clima organizacional", 5],
+      ["Criar trilha de onboarding para vendas", 5],
+    ],
+    aviso: "Passou da capacidade: com mais do que o time costuma entregar, a sprint perde foco.",
+    pergMeta: "Agora escolha a meta da sprint (Sprint Goal):",
+    metas: [
+      { texto: "Mapear as causas do turnover entrevistando os últimos 10 colaboradores desligados.", certa: true, porque: "É um objetivo único, que explica por que a sprint vale a pena." },
+      { texto: "Agendar entrevistas, realizar entrevistas e montar a planilha.", certa: false, porque: "Isso é uma lista de tarefas. A Sprint Goal explica o porquê da sprint, e as tarefas vêm depois, no Sprint Backlog." },
+      { texto: "Fazer tudo o que está no backlog.", certa: false, porque: "Uma meta sem foco não orienta o time. A Sprint Goal é um único objetivo para a sprint." },
+    ],
+    fecho: "Quem seleciona o que cabe na sprint são os Developers, em conversa com o Product Owner. A Sprint Goal explica por que a sprint vale a pena, e o desempenho passado e a capacidade dão confiança à previsão.",
+  },
+};
