@@ -159,4 +159,40 @@ export const ACOES = {
     ],
     fecho: "Quem seleciona o que cabe na sprint são os Developers, em conversa com o Product Owner. A Sprint Goal explica por que a sprint vale a pena, e o desempenho passado e a capacidade dão confiança à previsão.",
   },
+  sprintBacklog: {
+    titulo: "Sua vez: monte o Sprint backlog",
+    contexto: "Sprint Goal do exemplo: mapear as causas do turnover entrevistando os últimos 10 colaboradores desligados. Marque as tarefas que ajudam a atingir essa meta.",
+    tarefas: [
+      ["Criar roteiro de entrevista", 2, true],
+      ["Agendar 10 entrevistas", 3, true],
+      ["Realizar entrevistas", 8, true],
+      ["Consolidar respostas em planilha", 4, true],
+      ["Aplicar pesquisa de clima organizacional", 6, false],
+      ["Redesenhar o plano de carreira comercial", 12, false],
+    ],
+    passo2: "Agora acompanhe o trabalho: marque as tarefas conforme ficam prontas. O Sprint backlog é atualizado durante toda a sprint.",
+    fecho: "Sprint backlog = Sprint Goal + itens escolhidos + plano para entregar. O plano é dos Developers e muda conforme eles aprendem.",
+  },
+  daily: {
+    titulo: "Sua vez: conduza o Daily",
+    contexto: "Escolha um dia da sprint e decida o que o time faz a seguir.",
+    dias: [
+      { dia: "2", situacao: "Roteiro pronto. Começo a agendar as entrevistas hoje.", opcoes: [
+        { texto: "Manter o plano e agendar as entrevistas hoje", certa: true, porque: "O progresso está alinhado à Sprint Goal, então o plano segue." },
+        { texto: "Parar para refazer o roteiro", certa: false, porque: "O roteiro já está pronto. Refazer sem motivo atrasa o caminho até a Sprint Goal." },
+        { texto: "Cancelar os próximos Dailys", certa: false, porque: "O Daily é a chance diária de inspecionar o progresso e adaptar o plano. Ele continua." },
+      ] },
+      { dia: "5", situacao: "3 entrevistas foram remarcadas.", opcoes: [
+        { texto: "Reagendar nas próximas 24 horas e antecipar a consolidação do que já foi feito", certa: true, porque: "O time adapta o Sprint Backlog para proteger a Sprint Goal, sem esperar." },
+        { texto: "Esperar o fim da sprint para ver o que acontece", certa: false, porque: "Esperar tira a chance de adaptar o plano enquanto ainda há tempo." },
+        { texto: "Reduzir a meta sem conversar com o Product Owner", certa: false, porque: "Se a meta precisar mudar, a conversa é com o Product Owner. Antes disso, o time ajusta o plano." },
+      ] },
+      { dia: "8", situacao: "Travado: falta a agenda do RH para fechar as 2 últimas entrevistas.", opcoes: [
+        { texto: "Pedir a agenda hoje e reordenar as tarefas para avançar no que não depende dela", certa: true, porque: "O impedimento aparece, alguém age sobre ele e o time continua avançando rumo à Sprint Goal." },
+        { texto: "Esperar a agenda chegar", certa: false, porque: "Parar o trabalho por causa de um impedimento sem agir sobre ele ameaça a Sprint Goal." },
+        { texto: "Adiar a meta para a próxima sprint", certa: false, porque: "É cedo para desistir: ainda há como adaptar o plano dentro da sprint." },
+      ] },
+    ],
+    fecho: "O Daily tem 15 minutos, é dos Developers, olha o progresso rumo à Sprint Goal e termina com um plano para o próximo dia de trabalho. O Guia do Scrum 2020 não prescreve perguntas fixas: o time escolhe a técnica.",
+  },
 };

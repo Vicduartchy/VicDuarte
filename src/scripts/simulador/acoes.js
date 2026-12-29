@@ -120,7 +120,99 @@ function montarPlanning(dados, estado, aoConcluir) {
   return raiz;
 }
 
-const MONTADORES = { backlog: montarBacklog, planning: montarPlanning };
+function montarSprintBacklog(dados, estado, aoConcluir) {
+  const e = (estado.escolhas.sprintBacklog ||= { vinculadas: [], feitas: [], confirmado: false });
+  const dev = devolutivaVazia();
+  const area = el("div", { class: "passo2" });
+  const certas = dados.tarefas.filter(([, , c]) => c).map(([n]) => n);
+
+  const lista = el("ul", { class: "escolhas" }, dados.tarefas.map(([nome, h]) => {
+    const b = el("button", { type: "button", class: "escolha tarefa-escolha", "aria-pressed": String(e.vinculadas.includes(nome)) },
+      el("span", { class: "caixa", "aria-hidden": "true", text: "✓" }), el("span", { class: "nome", text: nome }), el("span", { class: "horas", text: `${h}h` }));
+    b.addEventListener("click", () => {
+      const marcado = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(marcado));
+      e.vinculadas = marcado ? [...e.vinculadas, nome] : e.vinculadas.filter((x) => x !== nome);
+      e.confirmado = false; e.feitas = [];
+      dev.hidden = true; area.replaceChildren();
+    });
+    return el("li", {}, b);
+  }));
+
+  function mostrar() {
+    const acertou = e.vinculadas.filter((n) => certas.includes(n));
+    const faltou = certas.filter((n) => !e.vinculadas.includes(n));
+    const sobrou = e.vinculadas.filter((n) => !certas.includes(n));
+    const partes = [];
+    partes.push(e.vinculadas.length === 0 ? "Você não marcou nenhuma tarefa." : `Ligadas à meta e marcadas por você: ${acertou.join("; ") || "nenhuma"}.`);
+    if (faltou.length) partes.push(`Ficaram de fora, mas ajudam a meta: ${faltou.join("; ")}.`);
+    if (sobrou.length) partes.push(`Não ajudam esta meta (podem ser outro item do backlog): ${sobrou.join("; ")}.`);
+    dev.replaceChildren(...partes.map((t) => el("p", { text: t })), el("p", { text: dados.fecho }));
+    dev.hidden = false;
+    area.replaceChildren(el("p", { text: dados.passo2 }), el("ul", { class: "escolhas" }, certas.map((nome) => {
+      const b = el("button", { type: "button", class: "escolha tarefa-feita", "aria-pressed": String(e.feitas.includes(nome)) },
+        el("span", { class: "caixa", "aria-hidden": "true", text: "✓" }), el("span", { class: "nome", text: nome }));
+      b.addEventListener("click", () => {
+        const marcado = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", String(marcado));
+        e.feitas = marcado ? [...e.feitas, nome] : e.feitas.filter((x) => x !== nome);
+      });
+      return el("li", {}, b);
+    })));
+  }
+
+  const confirmar = el("button", { type: "button", class: "btn confirmar", text: "Confirmar tarefas" });
+  confirmar.addEventListener("click", () => { e.confirmado = true; mostrar(); aoConcluir(); });
+  if (e.confirmado) mostrar();
+  return el("div", { class: "acao", "data-acao": "sprintBacklog" },
+    el("div", { class: "papeis-t mono", text: dados.titulo }),
+    el("p", { text: dados.contexto }), lista, confirmar, dev, area);
+}
+
+function montarDaily(dados, estado, aoConcluir) {
+  const e = (estado.escolhas.daily ||= {});
+  const dev = devolutivaVazia();
+  const painel = el("div", { class: "dia-painel", role: "tabpanel" });
+  let atual = dados.dias[0].dia;
+
+  const abas = dados.dias.map((d) => {
+    const b = el("button", { type: "button", role: "tab", class: "dia", "aria-selected": "false", text: `Dia ${d.dia}` });
+    b.addEventListener("click", () => { atual = d.dia; desenhar(); });
+    return b;
+  });
+
+  function desenhar() {
+    abas.forEach((b, i) => b.setAttribute("aria-selected", String(dados.dias[i].dia === atual)));
+    const d = dados.dias.find((x) => x.dia === atual);
+    const escolhida = e[atual];
+    const botoes = d.opcoes.map((o, i) => {
+      const b = el("button", { type: "button", class: "opcao opcao-dia", text: o.texto });
+      b.addEventListener("click", () => { e[atual] = i; desenhar(); aoConcluir(); });
+      if (escolhida !== undefined) {
+        b.classList.toggle("certa", o.certa);
+        b.classList.toggle("errada", i === escolhida && !o.certa);
+      }
+      return b;
+    });
+    painel.replaceChildren(el("p", { class: "pergunta", text: `Dia ${d.dia}: "${d.situacao}" O que o time faz?` }), ...botoes);
+    if (escolhida === undefined) { dev.hidden = true; return; }
+    const o = d.opcoes[escolhida];
+    const melhor = d.opcoes.find((x) => x.certa);
+    dev.replaceChildren(
+      el("p", {}, el("strong", { text: o.certa ? "Boa escolha. " : "Ainda não. " }), o.porque),
+      o.certa ? null : el("p", {}, el("strong", { text: "Melhor caminho: " }), `${melhor.texto}. ${melhor.porque}`),
+      el("p", { text: dados.fecho }));
+    dev.hidden = false;
+  }
+
+  desenhar();
+  return el("div", { class: "acao", "data-acao": "daily" },
+    el("div", { class: "papeis-t mono", text: dados.titulo }),
+    el("p", { text: dados.contexto }),
+    el("div", { class: "dia-abas", role: "tablist", "aria-label": "Dias da sprint" }, abas), painel, dev);
+}
+
+const MONTADORES = { backlog: montarBacklog, planning: montarPlanning, sprintBacklog: montarSprintBacklog, daily: montarDaily };
 
 // Devolve o elemento .acao da etapa. Etapas ainda sem ação voltam um .acao vazio (escondido por CSS).
 export function montarAcao(chave, estado, aoConcluir) {
@@ -129,6 +221,14 @@ export function montarAcao(chave, estado, aoConcluir) {
 }
 
 const RESUMIDORES = {
+  sprintBacklog(estado) {
+    const e = estado.escolhas.sprintBacklog;
+    return e?.confirmado ? `Você ligou ${e.vinculadas.length} tarefa(s) à Sprint Goal e marcou ${e.feitas.length} como feita(s).` : NADA;
+  },
+  daily(estado) {
+    const n = Object.keys(estado.escolhas.daily || {}).length;
+    return n ? `Você decidiu o que fazer em ${n} de 3 dias do Daily.` : NADA;
+  },
   backlog(estado) {
     const e = estado.escolhas.backlog;
     return e?.confirmado ? `Você colocou "${e.topo}" no topo do backlog.` : NADA;

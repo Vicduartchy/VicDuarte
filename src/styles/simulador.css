@@ -72,6 +72,9 @@ button:disabled{opacity:.35;cursor:default}
 .escolha[aria-pressed=true]{border-color:var(--coral);background:#fdf3f0}
 .escolha .nome{flex:1}.escolha .horas{font-size:13px;opacity:.7}
 .escolha[aria-pressed=true] .caixa{background:var(--coral);border-color:var(--coral);color:#fff}
+.tarefa-escolha,.tarefa-feita{min-height:52px}
+.opcao-dia{background:#fff}
+.passo2{margin-top:14px}
 .soma{font-weight:700}
 .aviso{background:var(--rc);color:var(--navy);padding:10px 14px;font-size:15px}
 .aviso[hidden]{display:none}

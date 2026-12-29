@@ -232,3 +232,89 @@ test('setas do teclado não trocam de etapa com o foco numa ação', async ({ pa
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#indicador')).toHaveText('Etapa 1 de 6 · Product backlog');
 });
+
+// ---- Ações das etapas 3 e 4 (Task 4) ----
+const irPara = (page, i) => page.locator(`#passos .passo[data-i="${i}"]`).click();
+const CERTAS = ['Criar roteiro de entrevista', 'Agendar 10 entrevistas', 'Realizar entrevistas', 'Consolidar respostas em planilha'];
+const FORA = ['Aplicar pesquisa de clima organizacional', 'Redesenhar o plano de carreira comercial'];
+
+test('sprint backlog: separa tarefas da meta', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 2);
+  const a = acao(page, 'sprintBacklog');
+  await expect(a.locator('.tarefa-escolha')).toHaveCount(6);
+  for (const t of [FORA[0], FORA[1], CERTAS[0], CERTAS[1]]) await a.locator('.tarefa-escolha', { hasText: t }).click();
+  await a.locator('.confirmar').click();
+  const dev = a.locator('.devolutiva');
+  await expect(dev).toBeVisible();
+  await expect(dev).toContainText(CERTAS[2]);
+  await expect(dev).toContainText(FORA[0]);
+  await expect(dev).toContainText('Sprint backlog = Sprint Goal + itens escolhidos + plano para entregar');
+  const feitas = a.locator('.tarefa-feita');
+  await expect(feitas).toHaveCount(4);
+  await feitas.first().click();
+  await expect(feitas.first()).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('sprint backlog: confirmar sem marcar nada não quebra', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 2);
+  const a = acao(page, 'sprintBacklog');
+  await a.locator('.confirmar').click();
+  await expect(a.locator('.devolutiva')).toBeVisible();
+  await expect(a.locator('.devolutiva')).toContainText('nenhuma');
+  await expect(page.locator('#avancar')).toBeEnabled();
+});
+
+test('daily: três dias com 3 opções cada', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 3);
+  const a = acao(page, 'daily');
+  for (const dia of ['Dia 2', 'Dia 5', 'Dia 8']) {
+    await a.getByRole('tab', { name: dia }).click();
+    await expect(a.locator('.opcao-dia'), dia).toHaveCount(3);
+  }
+  await a.getByRole('tab', { name: 'Dia 2' }).click();
+  await a.locator('.opcao-dia').first().click();
+  await expect(a.locator('.opcao-dia.certa')).toHaveCount(1);
+  await expect(a.locator('.devolutiva')).toContainText('Sprint Goal');
+  await a.getByRole('tab', { name: 'Dia 5' }).click();
+  await a.locator('.opcao-dia').nth(2).click();
+  await expect(a.locator('.opcao-dia.errada')).toHaveCount(1);
+  await expect(a.locator('.opcao-dia.certa')).toHaveCount(1);
+  await expect(a.locator('.devolutiva')).toBeVisible();
+});
+
+test('daily: setas dentro da lista de dias não trocam de etapa', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 3);
+  await acao(page, 'daily').getByRole('tab', { name: 'Dia 2' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#indicador')).toHaveText('Etapa 4 de 6 · Daily');
+});
+
+test('daily: não cita as 3 perguntas antigas', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 3);
+  const texto = (await page.locator('#etapa-corpo').innerText()).toLowerCase();
+  expect(texto).not.toContain('o que fiz ontem');
+  await acao(page, 'daily').locator('.opcao-dia').first().click();
+  await expect(acao(page, 'daily').locator('.devolutiva')).toContainText('15 minutos');
+});
+
+test('escolhas das etapas 3 e 4 persistem ao voltar', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 2);
+  await acao(page, 'sprintBacklog').locator('.tarefa-escolha', { hasText: CERTAS[0] }).click();
+  await acao(page, 'sprintBacklog').locator('.confirmar').click();
+  await acao(page, 'sprintBacklog').locator('.tarefa-feita').nth(1).click();
+  await irPara(page, 3);
+  await acao(page, 'daily').getByRole('tab', { name: 'Dia 5' }).click();
+  await acao(page, 'daily').locator('.opcao-dia').first().click();
+  await irPara(page, 2);
+  await expect(acao(page, 'sprintBacklog').locator('.tarefa-feita').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(acao(page, 'sprintBacklog').locator('.devolutiva')).toBeVisible();
+  await irPara(page, 3);
+  await acao(page, 'daily').getByRole('tab', { name: 'Dia 5' }).click();
+  await expect(acao(page, 'daily').locator('.opcao-dia.certa')).toHaveCount(1);
+});
