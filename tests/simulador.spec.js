@@ -388,3 +388,70 @@ test('escolhas das etapas 5 e 6 persistem ao voltar', async ({ page }) => {
   await expect(acao(page, 'retro').locator('.cartao').nth(4).locator('.cat[data-cat="atrapalhou"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(acao(page, 'retro').locator('.melhoria .opcao.certa')).toHaveCount(1);
 });
+
+// ---- Resumo final e recomeço (Task 6) ----
+const ateOResumo = async (page) => {
+  for (let i = 0; i < 6; i++) { await irPara(page, i); }
+  await page.locator('#avancar').click();
+};
+
+test('última etapa leva ao resumo', async ({ page }) => {
+  await page.goto(URL);
+  await irPara(page, 5);
+  await expect(page.locator('#avancar')).toHaveText('Ver resumo →');
+  await page.locator('#avancar').click();
+  await expect(page.locator('#resumo')).toBeVisible();
+  await expect(page.locator('#indicador')).toHaveText('Resumo do ciclo');
+  await expect(page.locator('#avancar')).toBeHidden();
+});
+
+test('resumo traz as 6 etapas e a equivalência de termos', async ({ page }) => {
+  await page.goto(URL);
+  await ateOResumo(page);
+  await expect(page.locator('#resumo .resumo-etapa')).toHaveCount(6);
+  await expect(page.locator('#resumo')).toContainText('Scrum Master');
+  await expect(page.locator('#resumo')).toContainText('Developers');
+});
+
+test('resumo reflete o que o aluno fez', async ({ page }) => {
+  await page.goto(URL);
+  await opcao(page, 'Product Owner').click();
+  await ateOResumo(page);
+  const secoes = page.locator('#resumo .resumo-etapa');
+  await expect(secoes.nth(0)).toContainText('Checagem: certa');
+  await expect(secoes.nth(1)).toContainText('Checagem: não respondida');
+});
+
+test('recomeçar limpa tudo', async ({ page }) => {
+  await page.goto(URL);
+  await opcao(page, 'Agile Master').click();
+  const a = acao(page, 'backlog');
+  for (let i = 0; i < 3; i++) await a.locator('.ordem li', { hasText: TURNOVER }).locator('.sobe').click();
+  await ateOResumo(page);
+  await page.locator('#recomecar').click();
+  await expect(page.locator('#indicador')).toHaveText('Etapa 1 de 6 · Product backlog');
+  await expect(page.locator('.checagem .opcao.certa')).toHaveCount(0);
+  await expect(page.locator('.checagem .opcao.errada')).toHaveCount(0);
+  await expect(acao(page, 'backlog').locator('.ordem li').nth(3)).toContainText(TURNOVER);
+  await expect(page.locator('#avancar')).toBeVisible();
+});
+
+test('clique duplo em Avançar não pula etapa', async ({ page }) => {
+  await page.goto(URL);
+  // dois cliques no mesmo instante (o dblclick do Playwright é lento demais para provar a trava)
+  await page.locator('#avancar').evaluate((b) => { b.click(); b.click(); });
+  await expect(page.locator('#indicador')).toHaveText('Etapa 2 de 6 · Sprint planning');
+  await page.waitForTimeout(300);
+  await page.locator('#avancar').click();
+  await expect(page.locator('#indicador')).toHaveText('Etapa 3 de 6 · Sprint backlog');
+});
+
+for (const largura of [390, 320]) {
+  test(`sem rolagem lateral no resumo em ${largura} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 844 });
+    await page.goto(URL);
+    await ateOResumo(page);
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(sobra).toBeLessThanOrEqual(0);
+  });
+}

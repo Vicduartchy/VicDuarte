@@ -5,6 +5,7 @@ import { el, svg, icone } from "./simulador/dom.js";
 import { PAPEIS, NIVEL, ROTULO, ETAPAS } from "./simulador/roteiro.js";
 import { montarChecagem } from "./simulador/checagem.js";
 import { montarAcao } from "./simulador/acoes.js";
+import { montarResumo } from "./simulador/resumo.js";
 
 function iniciar() {
   const raiz = document.getElementById("simulador");
@@ -67,11 +68,13 @@ function iniciar() {
   }
 
   function desenhar() {
-    const e = ETAPAS[estado.atual];
-    pill.className = `pill ${e.tipo}`;
-    pill.textContent = ROTULO[e.tipo];
-    titulo.textContent = e.titulo;
-    corpo.replaceChildren(el("p", { class: "intro", text: e.intro }), montarAcao(e.chave, estado, () => {}), montarChecagem(e, estado, () => {}), papeisHtml(e));
+    const resumo = estado.atual === n;
+    const e = ETAPAS[Math.min(estado.atual, n - 1)];
+    pill.className = resumo ? "pill" : `pill ${e.tipo}`;
+    pill.textContent = resumo ? "Resumo" : ROTULO[e.tipo];
+    titulo.textContent = resumo ? "Resumo do ciclo" : e.titulo;
+    if (resumo) corpo.replaceChildren(montarResumo(estado, recomecar));
+    else corpo.replaceChildren(el("p", { class: "intro", text: e.intro }), montarAcao(e.chave, estado, () => {}), montarChecagem(e, estado, () => {}), papeisHtml(e));
     fatias.forEach((f, i) => {
       const ativa = i === estado.atual;
       f.classList.toggle("ativa", ativa);
@@ -82,16 +85,25 @@ function iniciar() {
       if (i === estado.atual) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
     const cs = document.getElementById("centro-sub");
-    cs.textContent = `passo ${estado.atual + 1} de ${n}`;
+    cs.textContent = resumo ? "ciclo completo" : `passo ${estado.atual + 1} de ${n}`;
     cs.style.fill = e.cor;
-    indicador.textContent = `Etapa ${estado.atual + 1} de ${n} · ${e.curto}`;
-    status.textContent = `Etapa ${estado.atual + 1} de ${n}: ${e.titulo}`;
+    indicador.textContent = resumo ? "Resumo do ciclo" : `Etapa ${estado.atual + 1} de ${n} · ${e.curto}`;
+    status.textContent = resumo ? "Resumo do ciclo" : `Etapa ${estado.atual + 1} de ${n}: ${e.titulo}`;
     prev.disabled = estado.atual === 0;
-    next.textContent = estado.atual === n - 1 ? "Reiniciar ciclo ↻" : "Avançar →";
+    next.hidden = resumo;
+    next.textContent = estado.atual === n - 1 ? "Ver resumo →" : "Avançar →";
   }
 
+  function recomecar() {
+    estado.escolhas = {}; estado.checagens = {};
+    ir(0);
+  }
+
+  let ultimoAvanco = -Infinity;
   const painel = document.querySelector(".painel");
-  function ir(i) {
+  // Só Avançar repetido em sequência é barrado; qualquer outra navegação libera a trava.
+  function ir(i, doAvancar = false) {
+    if (!doAvancar) ultimoAvanco = -Infinity;
     estado.atual = i; desenhar();
     // No celular o painel fica abaixo dos marcadores: leva a tela até o início dele.
     if (window.innerWidth < 960) {
@@ -104,7 +116,13 @@ function iniciar() {
   }
 
   prev.addEventListener("click", () => { if (estado.atual > 0) ir(estado.atual - 1); });
-  next.addEventListener("click", () => ir(estado.atual < n - 1 ? estado.atual + 1 : 0));
+  // Ignora a segunda ativação de Avançar em até 250 ms (clique duplo não pula etapa).
+  next.addEventListener("click", () => {
+    const agora = performance.now();
+    if (agora - ultimoAvanco < 250) return;
+    ultimoAvanco = agora;
+    if (estado.atual < n) ir(estado.atual + 1, true);
+  });
   document.addEventListener("keydown", (ev) => {
     if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.("[role=tablist], .acao, .checagem")) return;
     if (ev.key === "ArrowRight") next.click();

@@ -75,6 +75,12 @@ button:disabled{opacity:.35;cursor:default}
 .tarefa-escolha,.tarefa-feita{min-height:52px}
 .opcao-dia{background:#fff}
 .passo2{margin-top:14px}
+.resumo-etapa,.resumo-bloco{margin-top:18px;padding:14px 16px;background:var(--fundo)}
+.resumo-etapa h3,.resumo-bloco h3{margin:0 0 6px;font-size:17px}
+.resumo-etapa p,.resumo-bloco p{margin:0 0 6px;font-size:15px}
+.resumo-check{font-weight:700}
+.resumo-lista{margin:8px 0 0;padding-left:20px;font-size:15px}
+.resumo .btn{margin-top:18px}
 .cartoes{list-style:none;display:grid;gap:8px;margin:10px 0;padding:0}
 .cartao{background:#fff;padding:10px 12px;display:grid;gap:8px;font-size:15px}
 .cartao .cats{display:flex;gap:8px}
@@ -152,3 +158,4 @@ button:disabled{opacity:.35;cursor:default}
 }
 
 @media(prefers-reduced-motion:reduce){.fatia,.passo-ico{transition:none}}
+.nav [hidden]{display:none}
